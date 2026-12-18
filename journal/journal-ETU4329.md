@@ -29,7 +29,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 | ------ | --------- | ------------------------- | -------------------- |
-| 1      | `6cba9cb` | `Validation.php` propre et conforme R1/R3/R4/§2.4. Remarque : un `$enfants < 0` (via `curl`) fausserait le calcul de capacité (`3 + (-2)/2 = 2`). | *(attente hash commit A)* |
+| 1      | `6cba9cb` | `Validation.php` propre et conforme R1/R3/R4/§2.4. Remarque : un `$enfants < 0` (via `curl`) fausserait le calcul de capacité (`3 + (-2)/2 = 2`). | `af68613` |
 | 2      |           |                           |                      |
 | 3      |           |                           |                      |
 
