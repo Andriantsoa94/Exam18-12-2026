@@ -10,6 +10,8 @@ final class Clients
     /** Nombre de réservations CONFIRMEE avec depart <= $jour, courriel comparé en trim + minuscules. */
     public static function sejoursTermines(PDO $db, string $email, string $jour): int
     {
+        // trim() supprime les espaces/retours autour du courriel, strtolower() le met tout en minuscules
+        // pour que "  RAKOTO@EXEMPLE.MG  " corresponde exactement à "rakoto@exemple.mg" (règle R9).
         $emailNormalise = strtolower(trim($email));
         if ($emailNormalise === '') {
             return 0;
