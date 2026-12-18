@@ -18,7 +18,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure             | Niveau | Tâche réalisée           | Hash du commit | Jeu d'essai vérifié | Remarque                                |
 | --- | ------------------------- | ------ | --------------------------- | -------------- | --------------------- | --------------------------------------- |
 | 0   | *(exemple)* 18/12 10h50 | 1      | Contrôle de capacité (R3) | `a1b2c3d`    | Vanille 2/5 : refus   | Oubli de l'arrondi supérieur, corrigé |
-| 1   |                           |        |                             |                |                       |                                         |
+| 1   | 18/12 12h25             | 1      | Disponibilité (R2) : requête SQL `estLibre` et question 1 (`NOTES.md`) | `5ef1fa1` | Rasoa, fermeture Vanille, `$ignorerId`, annulation (9/9) | Requête SQL unique avec `SELECT NOT EXISTS` et commentaires |
 | 2   |                           |        |                             |                |                       |                                         |
 | 3   |                           |        |                             |                |                       |                                         |
 
