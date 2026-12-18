@@ -203,7 +203,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] Commits poussés et notés dans le journal
 
 **Niveau 3**
-- [ ] Table de décision de l'annulation écrite dans `NOTES.md` (avant de coder)
+- [x] Table de décision de l'annulation écrite dans `NOTES.md` (avant de coder)
 - [ ] R13 : `pourcentagePenalite` (0 / 30 / 70 / 100)
 - [ ] R14 : seuils doublés si la **nuit d'arrivée** est en haute saison
 - [ ] Pénalité, remboursement, reste dû (arrondis entiers)
