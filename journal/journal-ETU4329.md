@@ -1,6 +1,6 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
+**Nom et prénom :** RAHARINOSY Rindra Fitahiana
 **Numéro étudiant :** ETU4329
 **Binôme avec :** RALAMBOHARISON Voa-Hary Andriantsoa (ETU4320)
 

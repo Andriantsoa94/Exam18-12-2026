@@ -1,6 +1,6 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
+**Nom et prénom :** RAHARINOSY Rindra Fitahiana
 **Numéro étudiant :** ETU4329
 **Binôme avec :** RALAMBOHARISON Voa-Hary Andriantsoa (ETU4320)
 
@@ -16,12 +16,12 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Journal
 
-| N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
-|---|---|---|---|---|---|---|---|
-| 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | 11h37 | Antigravity (Gemini 4 Hydrogen) | Finalisation de l'étape 0 (squelette : `composer.json`, routes dans `public/index.php`, contrats et bouchons dans `src/`, liste de contrôle) | Gardée | Aucune | `composer dump-autoload` + test `GET /` (200) et `POST /devis` (« Demande acceptable ») | `7ee2ea1` |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| N° | Heure               | Outil et modèle                | Demande (résumé en une phrase)                                                                                                                     | Réponse : gardée, modifiée ou rejetée | Vos modifications                                       | Vérification faite (jeu d'essai, relecture)                                                    | Hash du commit |
+| --- | ------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | -------------- |
+| 0   | *(exemple)* 11h10 | Assistant X, modèle Y          | Condition de chevauchement de deux périodes                                                                                                         | Modifiée                                 | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4                                                             | `a1b2c3d`    |
+| 1   | 11h37               | Antigravity (Gemini 4 Hydrogen) | Finalisation de l'étape 0 (squelette : `composer.json`, routes dans `public/index.php`, contrats et bouchons dans `src/`, liste de contrôle) | Gardée                                   | Aucune                                                  | `composer dump-autoload` + test `GET /` (200) et `POST /devis` (« Demande acceptable ») | `7ee2ea1`    |
+| 2   |                     |                                 |                                                                                                                                                      |                                           |                                                         |                                                                                                 |                |
+| 3   |                     |                                 |                                                                                                                                                      |                                           |                                                         |                                                                                                 |                |
 
 ## Bilan personnel (trois à cinq lignes)
 
