@@ -5,12 +5,12 @@
 
 ## Répartition du travail
 
-| Niveau | Personne A (Andriantsoa) | Personne B (Rindra) |
-|---|---|---|
-| 1 | Validation (R1, R3, R4) | Disponibilité (R2) |
-| 2 | Tarif (R5 à R7) | Remises, taxe, acompte (R8 à R12) |
-| 3 | Annulation (R13, R14) | Réservation sûre (R15), `concurrence.php` |
-| Bonus | Déclencheur SQL (B) | Prochaine arrivée libre (A) |
+| Niveau | Personne A (Andriantsoa) | Personne B (Rindra)                           |
+| ------ | ------------------------ | --------------------------------------------- |
+| 1      | Validation (R1, R3, R4)  | Disponibilité (R2)                           |
+| 2      | Tarif (R5 à R7)         | Remises, taxe, acompte (R8 à R12)            |
+| 3      | Annulation (R13, R14)    | Réservation sûre (R15), `concurrence.php` |
+| Bonus  | Déclencheur SQL (B)     | Prochaine arrivée libre (A)                  |
 
 ## Architecture choisie
 
@@ -25,12 +25,15 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 ## Table de décision de l'annulation
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
-|---|---|---|
-| | | |
+| ---------------------- | ----------------- | ------------ |
+|                        |                   |              |
 
 ## Réponses aux questions
 
-1. 
+1. **Condition de chevauchement (R2) :** Deux périodes `[arrivee1, depart1[` et `[arrivee2, depart2[` se chevauchent si et seulement si `arrivee1 < depart2 AND arrivee2 < depart1` 
+   (chacune commence strictement avant que l'autre ne se termine). 
+   L'inégalité est stricte (`<` et non `<=`) car le jour de départ n'est pas une nuit occupée : 
+   	si un séjour se termine le jour J et qu'un autre commence le jour J (`arrivee2 == depart1`), alors `J < J` est faux, donc il n'y a pas de chevauchement.
 2. 
 
 ## Bogue le plus instructif
