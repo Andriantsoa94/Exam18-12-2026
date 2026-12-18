@@ -1,25 +1,12 @@
 <?php
 declare(strict_types=1);
 
-require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/B-outils.php';
 
 use Bungalows\{Base, Devis};
 
 $db = Base::enMemoire();
 $db->exec(file_get_contents(__DIR__ . '/../seed.sql'));
-
-$echecs = 0;
-$total = 0;
-
-$verifier = function (string $nom, bool $condition) use (&$echecs, &$total): void {
-    $total++;
-    if ($condition) {
-        echo "OK   - {$nom}\n";
-    } else {
-        $echecs++;
-        echo "FAIL - {$nom}\n";
-    }
-};
 
 $jour = '2026-12-18';
 
@@ -34,14 +21,14 @@ $resValide = Devis::etablir($db, [
     'enfants' => 1,
 ], $jour);
 
-$verifier('Valide : aucune erreur', empty($resValide['erreurs']));
-$verifier('Valide : reservable === true', $resValide['reservable'] === true);
-$verifier('Valide : 5 nuits dans detail', count($resValide['detail']) === 5);
-$verifier('Valide : lignes non vides', count($resValide['lignes']) >= 6);
-$verifier('Valide : montants contient net, taxe, acompte', isset($resValide['montants']['net'], $resValide['montants']['taxe'], $resValide['montants']['acompte']));
-$verifier('Valide : taxe = 30 000 Ar (3 ad x 5 nuits x 2000)', $resValide['montants']['taxe'] === 30000);
+verifier('Valide : aucune erreur', true, $resValide['erreurs'] === []);
+verifier('Valide : reservable === true', true, $resValide['reservable']);
+verifier('Valide : 5 nuits dans detail', 5, count($resValide['detail']));
+verifier('Valide : lignes non vides', true, count($resValide['lignes']) >= 6);
+verifier('Valide : montants contient net, taxe, acompte', true, isset($resValide['montants']['net'], $resValide['montants']['taxe'], $resValide['montants']['acompte']));
+verifier('Valide : taxe = 30 000 Ar (3 ad x 5 nuits x 2000)', 30000, $resValide['montants']['taxe']);
 
-// 2. Refus car occupé (Ylang 14 -> 16 jan 2027, sejour de Rasoa)
+// 2. Refus d'occupation (Ylang 14 -> 16 jan 2027, sejour de Rasoa)
 $resOccupe = Devis::etablir($db, [
     'id_bungalow' => 1,
     'nom_client' => 'Test',
@@ -52,9 +39,9 @@ $resOccupe = Devis::etablir($db, [
     'enfants' => 0,
 ], $jour);
 
-$verifier('Occupe Rasoa : erreur non vide', !empty($resOccupe['erreurs']));
-$verifier('Occupe Rasoa : reservable === false', $resOccupe['reservable'] === false);
-$verifier('Occupe Rasoa : detail vide', empty($resOccupe['detail']));
+verifier('Occupe Rasoa : erreur non vide', true, $resOccupe['erreurs'] !== []);
+verifier('Occupe Rasoa : reservable === false', false, $resOccupe['reservable']);
+verifier('Occupe Rasoa : detail vide', [], $resOccupe['detail']);
 
 // 3. Refus fermeture (Vanille 2 -> 4 mars 2027)
 $resFermeture = Devis::etablir($db, [
@@ -67,8 +54,7 @@ $resFermeture = Devis::etablir($db, [
     'enfants' => 0,
 ], $jour);
 
-$verifier('Fermeture Vanille : erreur non vide', !empty($resFermeture['erreurs']));
-$verifier('Fermeture Vanille : reservable === false', $resFermeture['reservable'] === false);
+verifier('Fermeture Vanille : erreur non vide', true, $resFermeture['erreurs'] !== []);
+verifier('Fermeture Vanille : reservable === false', false, $resFermeture['reservable']);
 
-echo "\nTotal : " . ($total - $echecs) . "/{$total} tests reussis.\n";
-exit($echecs > 0 ? 1 : 0);
+bilan();

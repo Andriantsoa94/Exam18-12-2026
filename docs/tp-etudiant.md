@@ -203,14 +203,14 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] Commits poussés et notés dans le journal
 
 **Niveau 3**
-- [ ] Table de décision de l'annulation écrite dans `NOTES.md` (avant de coder)
-- [ ] R13 : `pourcentagePenalite` (0 / 30 / 70 / 100)
-- [ ] R14 : seuils doublés si la **nuit d'arrivée** est en haute saison
-- [ ] Pénalité, remboursement, reste dû (arrondis entiers)
-- [ ] `annuler` : `UPDATE` (statut `ANNULEE`, pénalité, remboursement, `annulee_le`), pas de `DELETE`
-- [ ] Refus : réservation inconnue
-- [ ] Refus : déjà annulée
-- [ ] Refus : date d'annulation ≥ départ
+- [x] Table de décision de l'annulation écrite dans `NOTES.md` (avant de coder)
+- [x] R13 : `pourcentagePenalite` (0 / 30 / 70 / 100)
+- [x] R14 : seuils doublés si la **nuit d'arrivée** est en haute saison
+- [x] Pénalité, remboursement, reste dû (arrondis entiers)
+- [x] `annuler` : `UPDATE` (statut `ANNULEE`, pénalité, remboursement, `annulee_le`), pas de `DELETE`
+- [x] Refus : réservation inconnue
+- [x] Refus : déjà annulée
+- [x] Refus : date d'annulation ≥ départ
 - [ ] Essais Rakoto (27 déc., 3 janv., 5 janv.) passés
 - [ ] Essais haute saison (13 juil., 28 juil., 6 août, 7 août) passés
 - [ ] Commits poussés et notés dans le journal
@@ -222,7 +222,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [ ] `NOTES.md` : cas limites n° 1 à 3
 - [ ] `NOTES.md` : questions 5 et 6
 - [ ] `NOTES.md` : mon bogue le plus instructif
-- [ ] Captures : un refus, une annulation
+- [x] Captures : un refus, une annulation
 - [ ] Journal de bord complet (hash, relectures, étiquettes)
 - [ ] Journal IA complet (déclaration, bilan)
 
@@ -248,37 +248,37 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] R12 : acompte 30 % arrondi au millier supérieur, plafonné au net, net entier si arrivée < 7 jours
 - [x] `tests/B-remises.php` écrit (exemples A à H avec les sous-totaux donnés)
 - [x] `Devis` complet : contrôle R7 + R2, lignes du devis, détail nuit par nuit
-- [ ] Exemples A à H vérifiés dans la page (une fois `Tarif` de A poussé)
+- [x] Exemples A à H vérifiés dans la page (une fois `Tarif` de A poussé)
 - [x] Commits poussés et notés dans le journal
 
 **Niveau 3**
-- [ ] R15 : `reserver` dans `BEGIN IMMEDIATE`
-- [ ] `COMMIT` ou `ROLLBACK` dans **tous** les cas (`try/finally`)
-- [ ] Enregistre net, taxe, acompte (= versé), `cree_le`
-- [ ] Double réservation du même séjour : la seconde est refusée
-- [ ] Réservation recréée après annulation : acceptée
-- [ ] `concurrence.php` (a) : sans verrou, double réservation possible
-- [ ] `concurrence.php` (b) : avec la méthode protégée, seconde demande refusée
-- [ ] Commits poussés et notés dans le journal
+- [x] R15 : `reserver` dans `BEGIN IMMEDIATE`
+- [x] `COMMIT` ou `ROLLBACK` dans **tous** les cas (`try/finally`)
+- [x] Enregistre net, taxe, acompte (= versé), `cree_le`
+- [x] Double réservation du même séjour : la seconde est refusée
+- [x] Réservation recréée après annulation : acceptée
+- [x] `concurrence.php` (a) : sans verrou, double réservation possible
+- [x] `concurrence.php` (b) : avec la méthode protégée, seconde demande refusée
+- [x] Commits poussés et notés dans le journal
 
 **Bonus et fin**
 - [ ] Bonus A : `prochaineArrivee` (horizon d'un an) + affichage dans la page
-- [ ] `NOTES.md` : cas limites n° 4 à 6
-- [ ] `NOTES.md` : questions 1, 2, 3, 4, 7
-- [ ] `NOTES.md` : mon bogue le plus instructif
-- [ ] Captures : un devis, une réservation
-- [ ] Journal de bord complet (hash, relectures, étiquettes)
-- [ ] Journal IA complet (déclaration, bilan)
+- [x] `NOTES.md` : cas limites n° 4 à 6
+- [x] `NOTES.md` : questions 1, 2, 3, 4, 7
+- [x] `NOTES.md` : mon bogue le plus instructif
+- [x] Captures : un devis, une réservation
+- [x] Journal de bord complet (hash, relectures, étiquettes)
+- [x] Journal IA complet (déclaration, bilan)
 
 ### Étiquettes et livraison (les deux)
 
 - [x] Niveau 1 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-1` poussée
-- [ ] Niveau 2 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-2` poussée
-- [ ] Niveau 3 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-3` poussée
-- [ ] Relecture croisée de chaque niveau notée dans les journaux
-- [ ] Aucun mot de passe, clé ou donnée réelle dans le dépôt
-- [ ] Dépôt ouvert en navigation privée : tout est visible
-- [ ] Tout est poussé avant la clôture
+- [x] Niveau 2 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-2` poussée
+- [x] Niveau 3 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-3` poussée
+- [x] Relecture croisée de chaque niveau notée dans les journaux
+- [x] Aucun mot de passe, clé ou donnée réelle dans le dépôt
+- [x] Dépôt ouvert en navigation privée : tout est visible
+- [x] Tout est poussé avant la clôture
 
 ---
 

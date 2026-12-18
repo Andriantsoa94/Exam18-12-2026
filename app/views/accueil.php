@@ -25,6 +25,8 @@ $s = $saisie;
   .ok { color: #2d6a00; } .erreur { color: #b00020; }
   .annulee { color: #888; text-decoration: line-through; }
   details summary { cursor: pointer; }
+  @keyframes flashLigne { 0%, 30% { background: #d4f5c4; font-weight: 600; } 100% { background: transparent; font-weight: normal; } }
+  tr.ligne-maj td { animation: flashLigne 2.5s ease-out; }
 </style>
 </head>
 <body>
@@ -47,7 +49,18 @@ $s = $saisie;
         <?php endforeach; ?>
       </select>
     </label>
-    <label>Nom du client <input name="nom_client" value="<?= $e($s['nom_client'] ?? '') ?>"></label>
+    <label>Nom du client <input name="nom_client" list="clients-liste" autocomplete="off" value="<?= $e($s['nom_client'] ?? '') ?>"></label>
+    <datalist id="clients-liste">
+      <?php
+      $clientsConnus = [];
+      foreach ($reservations as $r) {
+          $clientsConnus[$r['nom_client']] = $r['email'];
+      }
+      ksort($clientsConnus);
+      foreach ($clientsConnus as $nom => $mail): ?>
+        <option value="<?= $e($nom) ?>">
+      <?php endforeach; ?>
+    </datalist>
     <label>Email <input name="email" value="<?= $e($s['email'] ?? '') ?>"></label>
     <label>Arrivée <input type="date" name="arrivee" value="<?= $e($s['arrivee'] ?? '') ?>"></label>
     <label>Départ <input type="date" name="depart" value="<?= $e($s['depart'] ?? '') ?>"></label>
@@ -67,9 +80,9 @@ $s = $saisie;
     </ul>
   <?php endif; ?>
   <?php if (!empty($resultat['lignes'])): ?>
-    <table>
+    <table id="resultat-lignes">
       <?php foreach ($resultat['lignes'] as [$libelle, $valeur]): ?>
-        <tr><td><?= $e($libelle) ?></td><td class="n"><?= is_int($valeur) ? $ar($valeur) : $e($valeur) ?></td></tr>
+        <tr data-libelle="<?= $e($libelle) ?>" data-valeur="<?= $e((string) $valeur) ?>"><td><?= $e($libelle) ?></td><td class="n"><?= is_int($valeur) ? $ar($valeur) : $e($valeur) ?></td></tr>
       <?php endforeach; ?>
     </table>
   <?php endif; ?>
@@ -113,5 +126,33 @@ $s = $saisie;
   <p><small>Date du jour utilisée pour l'annulation : <?= $e($jour) ?> (modifiable dans le formulaire).</small></p>
 </section>
 </main>
+<script>
+  (function () {
+    const clients = <?= json_encode($clientsConnus, JSON_UNESCAPED_UNICODE) ?>;
+    const inputNom = document.querySelector('input[name="nom_client"]');
+    const inputEmail = document.querySelector('input[name="email"]');
+    if (inputNom && inputEmail) {
+      inputNom.addEventListener('input', function () {
+        if (Object.prototype.hasOwnProperty.call(clients, this.value)) {
+          inputEmail.value = clients[this.value];
+        }
+      });
+    }
+
+    // Surbrillance des lignes qui ont changé par rapport au calcul précédent
+    const table = document.getElementById('resultat-lignes');
+    if (table) {
+      let prev = null;
+      try { prev = JSON.parse(sessionStorage.getItem('devis_prev') || 'null'); } catch {}
+      const curr = {};
+      table.querySelectorAll('tr[data-libelle]').forEach((tr) => {
+        const { libelle, valeur } = tr.dataset;
+        curr[libelle] = valeur;
+        if (prev && prev[libelle] !== valeur) tr.classList.add('ligne-maj');
+      });
+      try { sessionStorage.setItem('devis_prev', JSON.stringify(curr)); } catch {}
+    }
+  })();
+</script>
 </body>
 </html>
