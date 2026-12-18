@@ -73,10 +73,28 @@ Seule la nuit d'arrivee decide si on prend les seuils de haute saison.
    	si un séjour se termine le jour J et qu'un autre commence le jour J (`arrivee2 == depart1`), alors `J < J` est faux, donc il n'y a pas de chevauchement.
 2. Un client part le matin et le suivant arrive l'apres-midi, donc le bungalow sert les deux le meme jour. Exemple : Rakoto quitte Ylang le 14 janvier et Rasoa arrive le 14 janvier. Si on refusait, on perdrait une nuit a chaque changement de client.
 3. « Non cumulable » (R10, exemple C) : les deux remises existent (fidélité 8 % = 106 560 Ar, longue durée 10 % = 133 200 Ar), mais on n'en garde qu'une, la plus forte : 10 %. C'est un arbitrage après calcul. « Non applicable » (R9, exemple E) : le séjour 13 → 18 juillet 2027 contient une nuit de haute saison (15 juillet), donc la fidélité n'est pas applicable et n'entre pas en jeu, même sans aucune autre remise (net = sous-total, 1 350 000 Ar). C'est une condition d'entrée, vérifiée avant toute comparaison.
-4. La taxe compte seulement les 7 premieres nuits : 2 adultes x 2 000 Ar x 7 nuits = 28 000 Ar.
+4. R11 compte la taxe de séjour sur les 7 premières nuits seulement, quelle que soit la durée. Exemple F (14 nuits, 2 adultes) : `2 × 2 000 × min(14, 7) = 28 000 Ar`, et non `56 000 Ar`. Les enfants sont exonérés, la remise de 15 % ne s'applique pas à la taxe, et elle se paie sur place.
 5. Seule la nuit d'arrivee compte pour la saison. Le 14 juillet est en saison moyenne, donc 13 jours tombe dans le palier 7 a 13 (30 %). Le 15 juillet est en haute saison, les seuils sont doubles, donc 13 jours tombe dans le palier 4 a 13 (70 %).
 6. Avec un DELETE, on perd la trace de l'argent : la somme versee, la penalite et le remboursement. On perd aussi la date d'annulation et l'historique du client.
-7. Sequence : le client 1 verifie (libre), le client 2 verifie (libre), le client 1 insere, le client 2 insere, et on a une double reservation. Avec BEGIN IMMEDIATE, le client 1 prend le verrou d'ecriture des le debut. Le client 2 doit attendre la fin du client 1, puis sa verification voit la reservation et refuse.
+7. Sans verrou, le défaut vient du trou entre « vérifier » et « insérer » : au moment d'insérer, la vérification n'est plus à jour.
+
+   | Temps | Client 1 | Client 2 |
+   |---|---|---|
+   | t1 | vérifie : libre | |
+   | t2 | | vérifie : libre |
+   | t3 | insère | |
+   | t4 | | insère → double réservation |
+
+   Avec `BEGIN IMMEDIATE` :
+
+   | Temps | Client 1 | Client 2 |
+   |---|---|---|
+   | t1 | `BEGIN IMMEDIATE` : prend le verrou d'écriture | |
+   | t2 | vérifie : libre | `BEGIN IMMEDIATE` : bloqué (attend ou refus « en cours », cas `b1` de `concurrence.php`) |
+   | t3 | insère, puis `COMMIT` : verrou libéré | |
+   | t4 | | obtient le verrou, vérifie : occupé → refus propre |
+
+   Vérification et insertion forment un bloc indivisible : personne d'autre ne peut écrire entre les deux. Le `try/finally` garantit `COMMIT` ou `ROLLBACK` dans tous les cas, donc le verrou est toujours libéré.
 
 Question bonus : non. Le declencheur bloque tout INSERT en double, meme ecrit a la main. Mais sans transaction, l'application recoit une erreur brute au lieu d'un refus clair. BEGIN IMMEDIATE garde la verification, le calcul et l'insertion ensemble.
 
