@@ -10,8 +10,7 @@ final class Clients
     /** Nombre de réservations CONFIRMEE avec depart <= $jour, courriel comparé en trim + minuscules. */
     public static function sejoursTermines(PDO $db, string $email, string $jour): int
     {
-        // trim() supprime les espaces/retours autour du courriel, strtolower() le met tout en minuscules
-        // pour que "  RAKOTO@EXEMPLE.MG  " corresponde exactement à "rakoto@exemple.mg" (règle R9).
+        // Normalisation R9 : ignore espaces et casse pour identifier le client
         $emailNormalise = strtolower(trim($email));
         if ($emailNormalise === '') {
             return 0;
@@ -20,9 +19,9 @@ final class Clients
         $sql = "
             SELECT COUNT(*)
             FROM reservation
-            WHERE statut = 'CONFIRMEE'            -- seules les réservations confirmées comptent
-              AND depart <= :jour                 -- séjour terminé à la date du jour ou avant
-              AND LOWER(TRIM(email)) = :email     -- comparaison insensible à la casse et aux espaces
+            WHERE statut = 'CONFIRMEE'            -- confirmées uniquement
+              AND depart <= :jour                 -- terminées au plus tard à $jour
+              AND LOWER(TRIM(email)) = :email     -- insensible à la casse et aux espaces
         ";
 
         $st = $db->prepare($sql);
