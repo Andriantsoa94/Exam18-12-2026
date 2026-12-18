@@ -229,25 +229,25 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 ### Personne B
 
 **Niveau 1**
-- [ ] Question 1 (condition de chevauchement) résolue sur papier
-- [ ] R2 : `estLibre` avec **une** requête SQL et paramètres liés
-- [ ] Seules les réservations `CONFIRMEE` comptent
-- [ ] Les fermetures bloquent (mêmes bornes)
-- [ ] Paramètre `$ignorerId` géré
-- [ ] Arrivée le jour d'un départ acceptée
-- [ ] `Devis` niveau 1 : refus ou « demande acceptable »
-- [ ] Jeux d'essai d'occupation du niveau 1 passés (Rasoa, fermeture Vanille…)
-- [ ] Commits poussés et notés dans le journal
+- [x] Question 1 (condition de chevauchement) résolue sur papier
+- [x] R2 : `estLibre` avec **une** requête SQL et paramètres liés
+- [x] Seules les réservations `CONFIRMEE` comptent
+- [x] Les fermetures bloquent (mêmes bornes)
+- [x] Paramètre `$ignorerId` géré
+- [x] Arrivée le jour d'un départ acceptée
+- [x] `Devis` niveau 1 : refus ou « demande acceptable »
+- [x] Jeux d'essai d'occupation du niveau 1 passés (Rasoa, fermeture Vanille…)
+- [x] Commits poussés et notés dans le journal
 
 **Niveau 2**
-- [ ] R9 : `Remises::sejoursTermines` (courriel trim + minuscules, `depart <= jour`, `CONFIRMEE`)
-- [ ] R8 : remise longue durée 10 % / 15 %
-- [ ] R9 : remise fidélité 5 % / 8 %, non applicable en haute saison
-- [ ] R10 : la plus forte, égalité → longue durée, arrondi entier
-- [ ] R11 : taxe 2 000 Ar × adulte × min(nuits, 7)
-- [ ] R12 : acompte 30 % arrondi au millier supérieur, plafonné au net, net entier si arrivée < 7 jours
-- [ ] `tests/B-remises.php` écrit (exemples A à H avec les sous-totaux donnés)
-- [ ] `Devis` complet : contrôle R7 + R2, lignes du devis, détail nuit par nuit
+- [x] R9 : `Remises::sejoursTermines` (courriel trim + minuscules, `depart <= jour`, `CONFIRMEE`)
+- [x] R8 : remise longue durée 10 % / 15 %
+- [x] R9 : remise fidélité 5 % / 8 %, non applicable en haute saison
+- [x] R10 : la plus forte, égalité → longue durée, arrondi entier
+- [x] R11 : taxe 2 000 Ar × adulte × min(nuits, 7)
+- [x] R12 : acompte 30 % arrondi au millier supérieur, plafonné au net, net entier si arrivée < 7 jours
+- [x] `tests/B-remises.php` écrit (exemples A à H avec les sous-totaux donnés)
+- [x] `Devis` complet : contrôle R7 + R2, lignes du devis, détail nuit par nuit
 - [ ] Exemples A à H vérifiés dans la page (une fois `Tarif` de A poussé)
 - [ ] Commits poussés et notés dans le journal
 
