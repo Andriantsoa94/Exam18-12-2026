@@ -24,6 +24,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 3   | 12h49               | Antigravity (Gemini 4 Hydrogen) | Implémentation de `Clients::sejoursTermines` (R9) et écriture de `tests/B-clients.php` | Gardée | Aucune | Exécution `php tests/B-clients.php` : 8/8 tests réussis | `39ca6d6` |
 | 4   | 13h16               | Antigravity (Gemini 4 Hydrogen) | Implémentation de `Remises` (R8-R12 : `remise`, `taxe`, `acompte`) et écriture de `tests/B-remises.php` (exemples A à H) | Gardée | Aucune | Exécution `php tests/B-remises.php` : 36/36 tests réussis | `a9cc1a5` |
 | 5   | 13h27               | Antigravity (Gemini 4 Hydrogen) | Écriture de `tests/B-devis.php`, correction `Clients::sejoursTermines` dans `Devis.php` et mise à jour checklist | Gardée | Aucune | Exécution `php tests/B-devis.php` : 11/11 tests réussis | `3e6d272` |
+| 6   | 14h52               | Antigravity (Gemini 4 Hydrogen) | Implémentation de `Reservations::reserver` (R15 : `BEGIN IMMEDIATE`, `try/finally`) et `tests/B-reservations.php` | Gardée | Aucune | Exécution `php tests/B-reservations.php` : 6/6 tests réussis | `c4b8df1` |
 
 ## Bilan personnel (trois à cinq lignes)
 

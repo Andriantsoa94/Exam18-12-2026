@@ -252,11 +252,11 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] Commits poussés et notés dans le journal
 
 **Niveau 3**
-- [ ] R15 : `reserver` dans `BEGIN IMMEDIATE`
-- [ ] `COMMIT` ou `ROLLBACK` dans **tous** les cas (`try/finally`)
-- [ ] Enregistre net, taxe, acompte (= versé), `cree_le`
-- [ ] Double réservation du même séjour : la seconde est refusée
-- [ ] Réservation recréée après annulation : acceptée
+- [x] R15 : `reserver` dans `BEGIN IMMEDIATE`
+- [x] `COMMIT` ou `ROLLBACK` dans **tous** les cas (`try/finally`)
+- [x] Enregistre net, taxe, acompte (= versé), `cree_le`
+- [x] Double réservation du même séjour : la seconde est refusée
+- [x] Réservation recréée après annulation : acceptée
 - [ ] `concurrence.php` (a) : sans verrou, double réservation possible
 - [ ] `concurrence.php` (b) : avec la méthode protégée, seconde demande refusée
 - [ ] Commits poussés et notés dans le journal
