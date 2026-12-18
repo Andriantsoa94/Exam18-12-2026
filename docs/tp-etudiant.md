@@ -206,7 +206,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] Table de décision de l'annulation écrite dans `NOTES.md` (avant de coder)
 - [x] R13 : `pourcentagePenalite` (0 / 30 / 70 / 100)
 - [x] R14 : seuils doublés si la **nuit d'arrivée** est en haute saison
-- [ ] Pénalité, remboursement, reste dû (arrondis entiers)
+- [x] Pénalité, remboursement, reste dû (arrondis entiers)
 - [ ] `annuler` : `UPDATE` (statut `ANNULEE`, pénalité, remboursement, `annulee_le`), pas de `DELETE`
 - [ ] Refus : réservation inconnue
 - [ ] Refus : déjà annulée
