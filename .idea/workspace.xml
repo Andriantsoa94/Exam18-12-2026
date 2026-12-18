@@ -5,15 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a13e2cc8-625f-4b05-ad17-04e9950e7829" name="Changes" comment="#">
-      <change afterPath="$PROJECT_DIR$/journal/journal-ETU004320.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.runway-config.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/composer.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/journal/modele-journal-ia.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/journal/modele-journal.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/index.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tp-etudiant.md" beforeDir="false" afterPath="$PROJECT_DIR$/tp-etudiant.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/bungalows-nosy-be/app/views/accueil.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/bungalows-nosy-be/public/index.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/bungalows-nosy-be/src/Base.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/bungalows-nosy-be/src/Dates.php" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

@@ -13,7 +13,7 @@ subtitle: "Projet de départ à modifier, en binôme"
 1. **Étape 0 obligatoire (30 min, ensemble, une seule fois)** : on crée le squelette (§ 0.3). Après cette étape, plus aucune discussion n'est nécessaire pour coder.
 2. **Propriété des fichiers** : chaque fichier a **un seul propriétaire** (§ 0.2). On ne modifie **jamais** un fichier de l'autre. Si on trouve un bogue chez l'autre : on lui écrit (message, ou ligne `TODO(A)` / `TODO(B)` dans **son propre** fichier), on ne corrige pas à sa place.
 3. **Les contrats sont gelés** : les signatures du § 0.4 ne changent pas. Si un changement est vraiment indispensable, on **ajoute** une nouvelle méthode, on ne modifie pas l'ancienne.
-4. **`public/index.php` est écrit entièrement à l'étape 0** (les 4 routes). Ensuite **personne n'y touche** : toute la logique est dans `src/`.
+4. **`public/index.php` est écrit entièrement à l'étape 0** (les 4 routes). Ensuite **personne n'y touche** : toute la logique est dans `../src`.
 5. **Bouchons** : tant qu'une méthode de l'autre n'est pas codée, son bouchon renvoie une valeur neutre (voir § 0.4). Le site **démarre toujours**, même à moitié fait. On ne pousse **jamais** un code qui casse la page d'accueil.
 6. **Git** : on travaille tous les deux sur `main`. Avant chaque `git push` : `git pull --rebase`. Comme les fichiers sont séparés, il n'y a pas de conflit. **Un commit = une tâche**, message court en français, poussé tout de suite.
 7. **Journal** : chacun tient **son** `journal/journal-ETU<numéro>.md` et **son** `journal/journal-ia-ETU<numéro>.md`. On n'écrit jamais dans le journal de l'autre.
@@ -41,9 +41,9 @@ subtitle: "Projet de départ à modifier, en binôme"
 | `journal/*-ETU<numéro A>.md` | A | |
 | `journal/*-ETU<numéro B>.md` | B | |
 
-**`NOTES.md`** (seul fichier partagé) : chacun écrit **uniquement ses sections**, par petits commits, après `git pull --rebase`.
+**`../NOTES.md`** (seul fichier partagé) : chacun écrit **uniquement ses sections**, par petits commits, après `git pull --rebase`.
 
-| Section de `NOTES.md` | Rédigée par |
+| Section de `../NOTES.md` | Rédigée par |
 |---|---|
 | Binôme, répartition (recopier le tableau § 0.6), architecture | A |
 | Cas limites n° 1 à 3 (R1, R3, R4, R5 à R7, R13, R14) | A |
@@ -58,7 +58,7 @@ subtitle: "Projet de départ à modifier, en binôme"
 ## 0.3 Étape 0 : le squelette (ensemble, 30 min)
 
 1. A crée le dépôt public, ajoute B, pousse le projet de départ (commit `Projet de départ`). B clone.
-2. Ensemble, sur **un seul poste**, on crée tous les fichiers de `src/` du § 0.2 avec les **bouchons** du § 0.4, et on écrit les 4 routes de `public/index.php` (§ 0.4, fin). Commit `Squelette : contrats et bouchons`, push.
+2. Ensemble, sur **un seul poste**, on crée tous les fichiers de `../src` du § 0.2 avec les **bouchons** du § 0.4, et on écrit les 4 routes de `public/index.php` (§ 0.4, fin). Commit `Squelette : contrats et bouchons`, push.
 3. Vérification : `composer dump-autoload`, `php -S localhost:8000 -t public`, le formulaire « Calculer » affiche « Demande acceptable » (tous les bouchons disent oui). **À partir d'ici, chacun part de son côté.**
 
 ## 0.4 Contrats (signatures gelées) et bouchons
@@ -164,7 +164,7 @@ Flight::route('POST /annuler/@id', function (string $id) {
 |---|---|---|
 | A | Jeux d'essai du niveau 1 sur la capacité, l'adulte, les dates, les 30 nuits | `Disponibilite` (bouchon) dit toujours « libre » |
 | A | Prix d'une nuit (180 000 / 216 000 / 324 000), séjour minimal (24 → 27 déc., 14 → 16 juil., 20 → 23 déc.) | `Tarif` est pur : `tests/A-tarif.php` |
-| A | Annulations Rakoto (27 déc., 3 janv., 5 janv. : versé 137 000, net 456 000) | la réservation est **déjà dans `seed.sql`** |
+| A | Annulations Rakoto (27 déc., 3 janv., 5 janv. : versé 137 000, net 456 000) | la réservation est **déjà dans `../seed.sql`** |
 | A | Annulations haute saison (Vanille 10 → 15 août 2027) | insérer la ligne à la main : `INSERT INTO reservation (id_bungalow, nom_client, email, arrivee, depart, adultes, enfants, net, taxe, verse, cree_le) VALUES (2,'Test','test@exemple.mg','2027-08-10','2027-08-15',2,0,1458000,20000,438000,'2026-12-18');` |
 | B | Jeux d'essai d'occupation du niveau 1 (Rasoa, fermeture Vanille…) | `Validation` (bouchon) dit toujours « valide » |
 | B | Remise, taxe, acompte des exemples A à H | `Remises` prend le **sous-total donné dans le tableau** : `tests/B-remises.php` |
@@ -182,9 +182,9 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 | 2 | `Tarif` : R5, R6, R7 | `Clients` + `Remises` : R8 à R12 ; `Devis` complet (affichage du devis et du détail), questions 3 et 4 |
 | 3 | `Annulation` : R13, R14, refus d'annulation ; table de décision ; questions 5 et 6 | `Reservations` : R15 (`BEGIN IMMEDIATE`, `try/finally`) ; `concurrence.php` ; question 7 |
 | Bonus | Bonus B (`bonus-declencheur.sql`) + question bonus | Bonus A (`Disponibilite::prochaineArrivee`) |
-| Fin | Ses sections de `NOTES.md`, ses captures, ses journaux | Ses sections de `NOTES.md`, ses captures, ses journaux |
+| Fin | Ses sections de `../NOTES.md`, ses captures, ses journaux | Ses sections de `../NOTES.md`, ses captures, ses journaux |
 
-**Seul point d'attente réel** : l'affichage de la prochaine arrivée libre (Bonus A) dans la page demanderait de modifier la vue ; si vous le faites, B en est le seul propriétaire (`app/views/accueil.php`), après accord.
+**Seul point d'attente réel** : l'affichage de la prochaine arrivée libre (Bonus A) dans la page demanderait de modifier la vue ; si vous le faites, B en est le seul propriétaire (`../app/views/accueil.php`), après accord.
 
 ---
 
@@ -215,7 +215,7 @@ journal/modele-journal.md      modèle du journal de bord individuel (hash de co
 journal/modele-journal-ia.md   modèle du journal d'usage de l'IA individuel
 ```
 
-**À ajouter par vous** : les routes `POST /devis`, `POST /reserver` et `POST /annuler/@id` dans `public/index.php`, et les classes de votre choix dans `src/` (espace de noms `Bungalows`, chargé automatiquement par Composer). Gardez les routes courtes : les règles de gestion vont dans des classes de `src/`.
+**À ajouter par vous** : les routes `POST /devis`, `POST /reserver` et `POST /annuler/@id` dans `public/index.php`, et les classes de votre choix dans `../src` (espace de noms `Bungalows`, chargé automatiquement par Composer). Gardez les routes courtes : les règles de gestion vont dans des classes de `src/`.
 
 La page affiche les variables que la route lui transmet. Elles sont décrites dans le commentaire de la fonction `page()` de `public/index.php` :
 
@@ -267,7 +267,7 @@ Au niveau 2, B a besoin du prix des nuits écrit par A : convenez ensemble des n
 
 Faites au moins **un commit par tâche**, avec un message court en français (« Ajout du contrôle de capacité »). Notez-le dans **votre journal** : date et heure, niveau, tâche, **hash du commit** (7 premiers caractères de `git log --oneline`), jeu d'essai vérifié. Posez une étiquette `niveau-1`, `niveau-2`, `niveau-3` en fin de niveau, et poussez-la (`git push --tags`).
 
-**Un journal par personne.** Chaque membre du binôme copie le modèle `journal/modele-journal.md` sous le nom `journal/journal-ETU` suivi de son numéro d'étudiant (exemple : `journal/journal-ETU1234.md`) et le tient à jour lui-même. Les journaux sont dans le dossier `journal/` **du dépôt public** : ils sont envoyés avec le code, à chaque `git push`. Le hash écrit dans un journal doit correspondre à un commit de son auteur, visible dans l'historique en ligne.
+**Un journal par personne.** Chaque membre du binôme copie le modèle `journal/modele-journal.md` sous le nom `journal/journal-ETU` suivi de son numéro d'étudiant (exemple : `journal/journal-ETU1234.md`) et le tient à jour lui-même. Les journaux sont dans le dossier `../journal` **du dépôt public** : ils sont envoyés avec le code, à chaque `git push`. Le hash écrit dans un journal doit correspondre à un commit de son auteur, visible dans l'historique en ligne.
 
 ## 1.6 Usage de l'IA
 
@@ -345,7 +345,7 @@ Les seuils en jours de la colonne « haute saison » sont ceux écrits entre par
 ## Travail demandé
 
 1. Ajoutez la route `POST /devis`. À ce niveau, elle contrôle la demande (R1, R3, R4) et la disponibilité (R2), puis affiche soit la liste des refus, soit un message « demande acceptable ».
-2. Écrivez la logique dans des classes de `src/`. La disponibilité interroge la base avec **une requête SQL** qui compte les lignes en conflit, avec des paramètres liés. N'écrivez pas une boucle PHP sur toutes les réservations.
+2. Écrivez la logique dans des classes de `../src`. La disponibilité interroge la base avec **une requête SQL** qui compte les lignes en conflit, avec des paramètres liés. N'écrivez pas une boucle PHP sur toutes les réservations.
 3. Prévoyez que la disponibilité puisse ignorer une réservation précise : ce sera utile pour modifier un séjour existant.
 
 Avant de coder, complétez ce tableau à la main :
@@ -381,7 +381,7 @@ Réglez la « date du jour (simulation) » sur **2026-12-18**.
 | Vanille | 27 février → 1er mars 2027 | 2 / 0 | Accepté (départ le jour de la fermeture) |
 | Vanille | 8 → 10 mars 2027 | 2 / 0 | Accepté (arrivée le jour de la réouverture) |
 
-**Question 2 (à noter dans `NOTES.md`).** Pourquoi la disponibilité doit-elle accepter une arrivée le jour d'un départ ? Donnez un exemple de la vie réelle.
+**Question 2 (à noter dans `../NOTES.md`).** Pourquoi la disponibilité doit-elle accepter une arrivée le jour d'un départ ? Donnez un exemple de la vie réelle.
 
 ---
 
@@ -436,7 +436,7 @@ Date du jour simulée : **2026-12-18**, sauf indication. Les clients inconnus (a
 ## Travail demandé
 
 1. **Réservation.** Ajoutez la route `POST /reserver`. Elle refait tous les contrôles et le calcul du devis, puis enregistre la réservation avec l'acompte comme somme versée. Le contrôle de disponibilité et l'insertion se font dans **une transaction** démarrée par `BEGIN IMMEDIATE`, terminée par `COMMIT` ou `ROLLBACK` dans **tous** les cas, même en cas d'exception.
-2. **Annulation.** Ajoutez la route `POST /annuler/@id` (R13, R14). Avant de coder, construisez dans `NOTES.md` une **table de décision** : une ligne par palier, pour les deux saisons. Elle sert à écrire le code et à choisir vos cas de test.
+2. **Annulation.** Ajoutez la route `POST /annuler/@id` (R13, R14). Avant de coder, construisez dans `../NOTES.md` une **table de décision** : une ligne par palier, pour les deux saisons. Elle sert à écrire le code et à choisir vos cas de test.
 3. **Preuve de concurrence.** Écrivez un petit script `concurrence.php` qui ouvre **deux connexions** SQLite sur le même fichier et montre : (a) qu'une vérification suivie d'une insertion **sans verrou** laisse passer une double réservation ; (b) que votre méthode de réservation protégée refuse la seconde demande tant que la première est en cours.
 
 ## Jeux d'essai : annulation
@@ -491,11 +491,11 @@ Pour un bungalow, un nombre de nuits et une date de début de recherche, trouvez
 
 Vous livrez l'**adresse du dépôt public** du binôme. L'enseignant relève l'état du dépôt à la clôture annoncée en séance : seuls les commits **poussés** à ce moment sont pris en compte. Le dépôt contient :
 
-1. le code complet (routes dans `public/index.php`, classes dans `src/`) ;
+1. le code complet (routes dans `public/index.php`, classes dans `../src`) ;
 2. `concurrence.php` ;
 3. un journal de bord par personne, `journal/journal-ETU<numéro>.md`, complété (hash de commit, relectures croisées, étiquettes) ;
 4. un journal IA par personne, `journal/journal-ia-ETU<numéro>.md`, complété (déclaration, bilan personnel) ;
-5. `NOTES.md` complété : répartition, architecture, **au moins 5 cas limites** (exigence, cas, décision, comment vérifié), table de décision de l'annulation, réponses aux questions 1 à 7, un bogue instructif ;
+5. `../NOTES.md` complété : répartition, architecture, **au moins 5 cas limites** (exigence, cas, décision, comment vérifié), table de décision de l'annulation, réponses aux questions 1 à 7, un bogue instructif ;
 6. des captures d'écran de la page : un devis, un refus, une réservation, une annulation.
 
 ---
