@@ -25,6 +25,7 @@
 |15 |18/12/2026 16h00 | 2 | Tests de Tarif dans tests/A-tarif.php | `d4d1daf6` | php tests/A-tarif.php : 26/26 tests reussis | Le test du 20 -> 23 decembre attendait 1 par erreur, corrige a 3 |
 |16 |18/12/2026 16h30 | 3 | Table de decision de l'annulation dans NOTES.md | `33467428`| Un cas de test par ligne, pris dans les jeux d'essai de l'enonce | Ecrite avant de coder Annulation |
 |17 |18/12/2026 16h45 | 3 | R13 : pourcentage de penalite (0, 30, 70 ou 100) | `ae02600e`| Rakoto : 14 jours 0 %, 7 jours 30 %, 5 jours 70 %, 1 jour 100 % | Les seuils de haute saison (R14) restent a faire |
+|18 |18/12/2026 17h00 | 3 | R14 : seuils doubles si la nuit d'arrivee est en haute saison | `23a28ab8` | Vanille 10 aout : 28 jours 0 %, 13 jours 70 %, 3 jours 100 % | Seule la nuit d'arrivee compte, pas le reste du sejour |
 
 ## Relectures croisées
 

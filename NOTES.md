@@ -47,6 +47,7 @@ Les routes de `public/index.php` restent courtes : elles appellent seulement ces
 | 12 | R6 | Prix avec une moitie d'ariary (1 Ar en haute saison = 1,5) | Arrondi a 2, la moitie va vers le haut | php : prixNuit(1, 10 aout) donne 2 |
 | 13 | R7 | Sejour du 1er au 3 janvier (seule la nuit du 1er est dans la periode de Noel) | 5 nuits minimum, car une seule nuit suffit | curl : 1 -> 3 janvier 2028 refuse |
 | 14 | R13 | Annulation apres la date d'arrivee (jours negatifs) | Penalite de 100 % | php : arrivee le 10 janvier, annule le 12, donne 100 % |
+| 15 | R14 | Meme delai de 13 jours, arrivee le 14 ou le 15 juillet | 30 % le 14 juillet, 70 % le 15 juillet car les seuils sont doubles | php : 14 juillet donne 30 %, 15 juillet donne 70 % |
 
 ## Table de décision de l'annulation
 
