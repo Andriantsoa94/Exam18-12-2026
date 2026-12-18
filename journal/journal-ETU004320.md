@@ -13,6 +13,7 @@
 |3 |18/12/2026 12h35 | 1 | R1 : refus d'une arrivee passee | `545b2db7` | Arrivee le 17 : refus ; le 18 ajourd'hui : accepte | |
 |4 |18/12/2026 12h55 | 1 | R1 : départ strictement après l'arrivée | `1fa4e42e` | Vanille 10 → 10 fév. : refus ; 10 → 11 fév. : accepté | |
 |5 |18/12/2026 13h05 | 1 | Date invalide : un seul refus | `3b974792` | 30 fevrier sans adulte : seul le refus de date | par le return des dates |
+|6 |18/12/2026 13h20 | 1 | R3 : controle de la capacite | `4815e543` | Ylang 2/1 refuse, Vanille 2/4 accepte, Vanille 2/5 refuse | Deux enfants comptent pour une place |
 
 ## Relectures croisées
 
