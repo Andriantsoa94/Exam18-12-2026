@@ -23,6 +23,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3   | 18/12 13h16             | 2      | Remises (R8-R12) : `remise`, `taxe`, `acompte` et `tests/B-remises.php` | `a9cc1a5` | Exemples A à H + D2 (36/36) | Calculs entiers avec `intdiv`, arrondi millier supérieur pour l'acompte |
 | 4   | 18/12 13h27             | 2      | `Devis` complet : correction `Clients::sejoursTermines`, `tests/B-devis.php` et checklist | `3e6d272` | Faly valide, Rasoa occupé, fermeture Vanille (11/11) | `Remises::sejoursTermines` corrigé en `Clients::sejoursTermines` |
 | 5   | 18/12 14h52             | 3      | Réservations (R15) : `reserver` (`BEGIN IMMEDIATE`, `try/finally`) et `tests/B-reservations.php` | `c4b8df1` | 1ère résa OK, double résa refusée, recréation après annulation OK (6/6) | Transaction verrouillée dès le début + filet `inTransaction()` |
+| 6   | 18/12 15h00             | 3      | Preuve de concurrence : `concurrence.php` (`a`, `b1` verrou actif, `b2` séquentiel) | `538ea42` | `(a)` 2 résa, `(b1)` `database is locked`, `(b2)` R1=ok / R2=erreur | Ajout de `(b1)` pour prouver le blocage pendant qu'une transaction est ouverte |
 
 ## Relectures croisées
 

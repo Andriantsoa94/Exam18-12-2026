@@ -257,9 +257,9 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] Enregistre net, taxe, acompte (= versé), `cree_le`
 - [x] Double réservation du même séjour : la seconde est refusée
 - [x] Réservation recréée après annulation : acceptée
-- [ ] `concurrence.php` (a) : sans verrou, double réservation possible
-- [ ] `concurrence.php` (b) : avec la méthode protégée, seconde demande refusée
-- [ ] Commits poussés et notés dans le journal
+- [x] `concurrence.php` (a) : sans verrou, double réservation possible
+- [x] `concurrence.php` (b) : avec la méthode protégée, seconde demande refusée
+- [x] Commits poussés et notés dans le journal
 
 **Bonus et fin**
 - [ ] Bonus A : `prochaineArrivee` (horizon d'un an) + affichage dans la page
