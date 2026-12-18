@@ -190,8 +190,8 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 
 ### Étape 0 (ensemble)
 
-- [ ] Dépôt public créé, B ajouté avec droit d'écriture, commit `Projet de départ` poussé
-- [ ] B a cloné le dépôt
+- [x] Dépôt public créé, B ajouté avec droit d'écriture, commit `Projet de départ` poussé
+- [x] B a cloné le dépôt
 - [ ] Namespaces corrigés en `Bungalows` (`Base.php`, `Dates.php`, `use` de `index.php`)
 - [ ] Fichiers de `src/` créés avec les bouchons du § 0.4
 - [ ] `Catalogue::bungalow` codé

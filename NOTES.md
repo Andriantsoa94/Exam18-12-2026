@@ -1,15 +1,16 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** RALAMBOHARISON Voa-Hary Andriantsoa (A) et RAHARINOSY Rindra Fitahiana (B)
+**Groupe / classe : P18 S5**
 
 ## Répartition du travail
 
-| Niveau | Personne A | Personne B |
+| Niveau | Personne A (Andriantsoa) | Personne B (Rindra) |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | Validation (R1, R3, R4) | Disponibilité (R2) |
+| 2 | Tarif (R5 à R7) | Remises, taxe, acompte (R8 à R12) |
+| 3 | Annulation (R13, R14) | Réservation sûre (R15), `concurrence.php` |
+| Bonus | Déclencheur SQL (B) | Prochaine arrivée libre (A) |
 
 ## Architecture choisie
 
