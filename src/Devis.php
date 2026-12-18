@@ -65,7 +65,7 @@ final class Devis
         }
 
         $nbNuits = count($nuits);
-        $nbSejoursTermines = Remises::sejoursTermines($db, (string) ($demande['email'] ?? ''), $jour);
+        $nbSejoursTermines = Clients::sejoursTermines($db, (string) ($demande['email'] ?? ''), $jour);
         $remise = Remises::remise($sousTotal, $nbNuits, $nbSejoursTermines, $auMoinsUneNuitHaute);
         $net = $sousTotal - (int) $remise['montant'];
         $taxe = Remises::taxe((int) ($demande['adultes'] ?? 0), $nbNuits);

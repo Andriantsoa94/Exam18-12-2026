@@ -21,6 +21,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1   | 18/12 12h25             | 1      | Disponibilité (R2) : requête SQL `estLibre` et question 1 (`NOTES.md`) | `5ef1fa1` | Rasoa, fermeture Vanille, `$ignorerId`, annulation (9/9) | Requête SQL unique avec `SELECT NOT EXISTS` et commentaires |
 | 2   | 18/12 12h49             | 2      | Clients (R9) : `sejoursTermines` et `tests/B-clients.php` | `39ca6d6` | Rakoto (2), Faly (5), Rasoa (0), trim+majuscules, annulation (8/8) | Requête SQL `CONFIRMEE`, `depart <= :jour`, `LOWER(TRIM(email))` |
 | 3   | 18/12 13h16             | 2      | Remises (R8-R12) : `remise`, `taxe`, `acompte` et `tests/B-remises.php` | `a9cc1a5` | Exemples A à H + D2 (36/36) | Calculs entiers avec `intdiv`, arrondi millier supérieur pour l'acompte |
+| 4   | 18/12 13h27             | 2      | `Devis` complet : correction `Clients::sejoursTermines`, `tests/B-devis.php` et checklist | `3e6d272` | Faly valide, Rasoa occupé, fermeture Vanille (11/11) | `Remises::sejoursTermines` corrigé en `Clients::sejoursTermines` |
 
 ## Relectures croisées
 
