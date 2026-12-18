@@ -274,7 +274,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 
 - [x] Niveau 1 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-1` poussée
 - [x] Niveau 2 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-2` poussée
-- [ ] Niveau 3 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-3` poussée
+- [x] Niveau 3 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-3` poussée
 - [x] Relecture croisée de chaque niveau notée dans les journaux
 - [x] Aucun mot de passe, clé ou donnée réelle dans le dépôt
 - [x] Dépôt ouvert en navigation privée : tout est visible
