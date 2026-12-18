@@ -9,7 +9,18 @@ final class Annulation
 {
     public static function pourcentagePenalite(string $arrivee, string $jour): int
     {
-        return 0;
+        $joursAvant = Dates::ecartJours($jour, $arrivee);
+
+        if ($joursAvant >= 14) {
+            return 0;
+        }
+        if ($joursAvant >= 7) {
+            return 30;
+        }
+        if ($joursAvant >= 2) {
+            return 70;
+        }
+        return 100;
     }
 
     public static function annuler(PDO $db, int $id, string $jour): array
