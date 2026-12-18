@@ -23,8 +23,8 @@
 |13 |18/12/2026 15h15 | 2 | R6 : prix d'une nuit avec saison et week-end | `482e1c4a`| Vanille jeudi 4 fevrier 180 000, vendredi 5 fevrier 216 000, vendredi 16 juillet 324 000 | Exemple A : sous-total 612 000 dans la page |
 |14 |18/12/2026 15h45 | 2 | R7 : sejour minimal de 5, 3 ou 1 nuit | `e7702ccd`| 24 -> 27 decembre refuse, 14 -> 16 juillet refuse, 20 -> 23 decembre accepte | Une nuit de Noel donne 5 nuits tout de suite |
 |15 |18/12/2026 16h00 | 2 | Tests de Tarif dans tests/A-tarif.php | `d4d1daf6` | php tests/A-tarif.php : 26/26 tests reussis | Le test du 20 -> 23 decembre attendait 1 par erreur, corrige a 3 |
-|16 |18/12/2026 16h30 | 3 | Table de decision de l'annulation dans NOTES.md | | Un cas de test par ligne, pris dans les jeux d'essai de l'enonce | Ecrite avant de coder Annulation |
-|17 |18/12/2026 16h45 | 3 | R13 : pourcentage de penalite (0, 30, 70 ou 100) | | Rakoto : 14 jours 0 %, 7 jours 30 %, 5 jours 70 %, 1 jour 100 % | Les seuils de haute saison (R14) restent a faire |
+|16 |18/12/2026 16h30 | 3 | Table de decision de l'annulation dans NOTES.md | `33467428`| Un cas de test par ligne, pris dans les jeux d'essai de l'enonce | Ecrite avant de coder Annulation |
+|17 |18/12/2026 16h45 | 3 | R13 : pourcentage de penalite (0, 30, 70 ou 100) | `ae02600e`| Rakoto : 14 jours 0 %, 7 jours 30 %, 5 jours 70 %, 1 jour 100 % | Les seuils de haute saison (R14) restent a faire |
 
 ## Relectures croisées
 
