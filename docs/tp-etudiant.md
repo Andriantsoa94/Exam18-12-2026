@@ -264,9 +264,9 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 **Bonus et fin**
 - [ ] Bonus A : `prochaineArrivee` (horizon d'un an) + affichage dans la page
 - [ ] `NOTES.md` : cas limites n° 4 à 6
-- [ ] `NOTES.md` : questions 1, 2, 3, 4, 7
+- [x] `NOTES.md` : questions 1, 2, 3, 4, 7
 - [ ] `NOTES.md` : mon bogue le plus instructif
-- [ ] Captures : un devis, une réservation
+- [x] Captures : un devis, une réservation
 - [ ] Journal de bord complet (hash, relectures, étiquettes)
 - [ ] Journal IA complet (déclaration, bilan)
 
