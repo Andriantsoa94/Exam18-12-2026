@@ -25,6 +25,8 @@ $s = $saisie;
   .ok { color: #2d6a00; } .erreur { color: #b00020; }
   .annulee { color: #888; text-decoration: line-through; }
   details summary { cursor: pointer; }
+  @keyframes flashMaj { 0% { background: #eef6ff; box-shadow: 0 0 0 3px #222E76; } 100% { background: #fff; box-shadow: 0 1px 3px #0002; } }
+  .maj { animation: flashMaj 1.8s ease-out; }
 </style>
 </head>
 <body>
@@ -59,7 +61,7 @@ $s = $saisie;
 </section>
 
 <?php if ($resultat): ?>
-<section>
+<section class="maj">
   <h2>Résultat</h2>
   <?php if (!empty($resultat['erreurs'])): ?>
     <ul class="erreur">
