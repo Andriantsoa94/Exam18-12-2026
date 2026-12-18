@@ -8,7 +8,7 @@
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| | |  | |  |  |  |
+|1 |18/12/2026 11h52 |  | ajout repartition dans notes|`3fac7d26`  |  |  |
 
 ## Relectures croisées
 
