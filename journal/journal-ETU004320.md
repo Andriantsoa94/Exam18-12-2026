@@ -12,6 +12,7 @@
 |2 |18/12/2026 12h17 | 1 | R1 : refus des dates invalides (vraie date au format AAAA-MM-JJ), seul refus affiché |  `4d2e7bb5`| `curl` : Vanille 2027-02-30 → 2027-03-04 : refus ; 2027-2-5 : refus ; 2027-02-10 → 2027-02-13 : accepté | 30 fevrier ne peut pas entrer dans le input : test fait avec `curl` |
 |3 |18/12/2026 12h35 | 1 | R1 : refus d'une arrivee passee | `545b2db7` | Arrivee le 17 : refus ; le 18 ajourd'hui : accepte | |
 |4 |18/12/2026 12h55 | 1 | R1 : départ strictement après l'arrivée | `1fa4e42e` | Vanille 10 → 10 fév. : refus ; 10 → 11 fév. : accepté | |
+|5 |18/12/2026 13h05 | 1 | Date invalide : un seul refus | `3b974792` | 30 fevrier sans adulte : seul le refus de date | par le return des dates |
 
 ## Relectures croisées
 
