@@ -182,7 +182,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 **Niveau 1**
 - [x] R1 : vraie date `AAAA-MM-JJ` (30 février refusé, testé avec `curl`)
 - [x] R1 : arrivée pas dans le passé (jour même permis)
-- [ ] R1 : départ strictement après l'arrivée
+- [x] R1 : départ strictement après l'arrivée
 - [ ] Date invalide → **seul** ce refus affiché
 - [ ] R3 : capacité `adultes + ceil(enfants / 2)`
 - [ ] R4 : 30 nuits au plus
