@@ -24,6 +24,17 @@ final class Annulation
         return 100;
     }
 
+    public static function montants(int $net, int $verse, int $pourcentage): array
+    {
+        $penalite = intdiv($net * $pourcentage + 50, 100);
+
+        return [
+            'penalite' => $penalite,
+            'remboursement' => max(0, $verse - $penalite),
+            'reste_du' => max(0, $penalite - $verse),
+        ];
+    }
+
     public static function annuler(PDO $db, int $id, string $jour): array
     {
         return ['type' => 'erreur', 'texte' => 'Annulation pas encore disponible'];
