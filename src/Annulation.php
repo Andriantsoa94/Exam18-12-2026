@@ -43,6 +43,12 @@ final class Annulation
         if ($reservation === false) {
             return ['type' => 'erreur', 'texte' => "Reservation {$id} inconnue"];
         }
+        if ($reservation['statut'] === 'ANNULEE') {
+            return ['type' => 'erreur', 'texte' => "Reservation {$id} deja annulee"];
+        }
+        if ($jour >= $reservation['depart']) {
+            return ['type' => 'erreur', 'texte' => "Reservation {$id} : sejour termine le {$reservation['depart']}, annulation impossible"];
+        }
 
         $pourcentage = self::pourcentagePenalite($reservation['arrivee'], $jour);
         $m = self::montants((int) $reservation['net'], (int) $reservation['verse'], $pourcentage);

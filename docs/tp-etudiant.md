@@ -209,8 +209,8 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] Pénalité, remboursement, reste dû (arrondis entiers)
 - [x] `annuler` : `UPDATE` (statut `ANNULEE`, pénalité, remboursement, `annulee_le`), pas de `DELETE`
 - [x] Refus : réservation inconnue
-- [ ] Refus : déjà annulée
-- [ ] Refus : date d'annulation ≥ départ
+- [x] Refus : déjà annulée
+- [x] Refus : date d'annulation ≥ départ
 - [ ] Essais Rakoto (27 déc., 3 janv., 5 janv.) passés
 - [ ] Essais haute saison (13 juil., 28 juil., 6 août, 7 août) passés
 - [ ] Commits poussés et notés dans le journal
