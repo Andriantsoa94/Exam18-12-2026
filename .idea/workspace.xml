@@ -5,10 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a13e2cc8-625f-4b05-ad17-04e9950e7829" name="Changes" comment="#">
-      <change beforePath="$PROJECT_DIR$/docs/bungalows-nosy-be/app/views/accueil.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/bungalows-nosy-be/public/index.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/bungalows-nosy-be/src/Base.php" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/bungalows-nosy-be/src/Dates.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/journal/journal-ia-ETU004320.md" beforeDir="false" afterPath="$PROJECT_DIR$/journal/journal-ia-ETU004320.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -38,23 +35,23 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.000000000000154" />
-      <entry key="S5" value="1.0000175794392998" />
-      <entry key="S10" value="1.0099251759764631" />
-      <entry key="S30" value="1.910181991556137" />
-      <entry key="S60" value="4.594956842692735" />
-      <entry key="M2" value="8.880020138394533" />
-      <entry key="M5" value="14.945233577250871" />
-      <entry key="M10" value="18.979290267218918" />
-      <entry key="M15" value="20.861380493188157" />
-      <entry key="M30" value="23.156696528427716" />
-      <entry key="H1" value="24.499697312641814" />
-      <entry key="H2" value="25.22873760076139" />
-      <entry key="H4" value="25.608897414870583" />
-      <entry key="D1" value="25.934039265320617" />
-      <entry key="W1" value="25.990557783331553" />
+      <entry key="MS100" value="1.5827671601532187" />
+      <entry key="MS500" value="3.1141043024110675" />
+      <entry key="S2" value="4.336480429071828" />
+      <entry key="S5" value="4.71316721589805" />
+      <entry key="S10" value="4.852715299194363" />
+      <entry key="S30" value="4.950019718291605" />
+      <entry key="S60" value="4.981460631481397" />
+      <entry key="M2" value="5.323092289463018" />
+      <entry key="M5" value="9.026805847529218" />
+      <entry key="M10" value="14.855291271860612" />
+      <entry key="M15" value="18.4779114579796" />
+      <entry key="M30" value="23.613320201756576" />
+      <entry key="H1" value="26.96523411471727" />
+      <entry key="H2" value="28.888199255896875" />
+      <entry key="H4" value="29.919246492529403" />
+      <entry key="D1" value="30.81631068464156" />
+      <entry key="W1" value="30.97366989315639" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -76,23 +73,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9592641193252643" />
-      <entry key="MS500" value="0.9917167307382933" />
-      <entry key="S2" value="0.9979227189992039" />
-      <entry key="S5" value="0.9991861169563285" />
-      <entry key="S10" value="1.0095005612796735" />
-      <entry key="S30" value="1.9097445466705967" />
-      <entry key="S60" value="4.594237334656644" />
-      <entry key="M2" value="8.879226264922417" />
-      <entry key="M5" value="14.94465671099682" />
-      <entry key="M10" value="18.978918109407612" />
-      <entry key="M15" value="20.861107299130207" />
-      <entry key="M30" value="23.156545025558202" />
-      <entry key="H1" value="24.49961729186667" />
-      <entry key="H2" value="25.228696444560008" />
-      <entry key="H4" value="25.608876539749108" />
-      <entry key="D1" value="25.934035743946126" />
-      <entry key="W1" value="25.990557279232444" />
+      <entry key="MS100" value="1.5145244992249347" />
+      <entry key="MS500" value="3.0864491866284953" />
+      <entry key="S2" value="4.327071264131601" />
+      <entry key="S5" value="4.709100117927642" />
+      <entry key="S10" value="4.850625671301275" />
+      <entry key="S30" value="4.949310152011719" />
+      <entry key="S60" value="4.981103156430893" />
+      <entry key="M2" value="5.322883637972891" />
+      <entry key="M5" value="9.026578665835258" />
+      <entry key="M10" value="14.855062177961907" />
+      <entry key="M15" value="18.477711065916413" />
+      <entry key="M30" value="23.613186482802387" />
+      <entry key="H1" value="26.96515640232008" />
+      <entry key="H2" value="28.888157301936143" />
+      <entry key="H4" value="29.919224687329432" />
+      <entry key="D1" value="30.816306930552276" />
+      <entry key="W1" value="30.973669353856426" />
     </decayedShown>
   </component>
   <component name="PhpWorkspaceProjectConfiguration" interpreter_name="/bin/php" />
@@ -110,7 +107,7 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "master",
+    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "/home/andriantsoa/Documents/Mr_Rojo/Exam18-12-2026",
     "node.js.detected.package.eslint": "true",
@@ -127,6 +124,7 @@
       <recent name="$PROJECT_DIR$" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/docs" />
       <recent name="$PROJECT_DIR$/journal" />
     </key>
   </component>
@@ -150,6 +148,17 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="#" />
