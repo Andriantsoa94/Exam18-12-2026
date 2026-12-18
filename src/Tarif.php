@@ -7,6 +7,14 @@ final class Tarif
 {
     public static function coefficientSaison(string $nuit): int
     {
+        $jour = substr($nuit, 5);
+
+        if (($jour >= '07-15' && $jour <= '09-15') || $jour >= '12-15' || $jour <= '01-05') {
+            return 150;
+        }
+        if (($jour >= '05-01' && $jour <= '07-14') || ($jour >= '09-16' && $jour <= '11-30')) {
+            return 120;
+        }
         return 100;
     }
 
