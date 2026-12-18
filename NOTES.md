@@ -51,6 +51,7 @@ Les routes de `public/index.php` restent courtes : elles appellent seulement ces
 | 16 | R13 | Penalite superieure a la somme versee | Remboursement 0 et le client doit le reste | php : Rakoto 70 %, penalite 319 200, reste du 182 200 |
 | 17 | 2.4 | Annulation d'une reservation | UPDATE en statut ANNULEE, jamais de DELETE | php : 10 lignes avant et apres l'annulation |
 | 18 | 2.4 | Annuler un numero de reservation qui n'existe pas (999) | Refus "Reservation 999 inconnue", rien n'est modifie | curl sur /annuler/999 |
+| 19 | 2.4 | Annuler deux fois la meme reservation | Le 2e refus garde la premiere penalite intacte | php : 3 janvier accepte, 5 janvier refuse, penalite 136 800 gardee |
 
 ## Table de décision de l'annulation
 

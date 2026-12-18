@@ -29,6 +29,7 @@
 |19 |18/12/2026 17h15 | 3 | Penalite, remboursement et reste du en entiers | `cb42e5cc` | Rakoto 30 % : penalite 136 800, rembourse 200 ; 70 % : reste du 182 200 | Tous les montants de l'enonce sont retrouves |
 |20 |18/12/2026 17h30 | 3 | annuler : UPDATE du statut, de la penalite, du remboursement et de la date | `8d499ce9` | Rakoto annule le 3 janvier : ANNULEE, penalite 136 800, rembourse 200, ligne gardee | Teste sur une base en memoire avec seed.sql |
 |21 |18/12/2026 17h45 | 3 | Refus d'annulation d'une reservation inconnue | | Reservation 999 refusee, aucune ligne modifiee | Deja fait dans annuler, verifie avec curl |
+|22 |18/12/2026 18h00 | 3 | Refus d'annulation d'une reservation deja annulee | `a43c0472` | Rakoto annule le 3 janvier puis le 5 janvier : le 2e est refuse | La penalite du 3 janvier reste enregistree |
 
 ## Relectures croisées
 
