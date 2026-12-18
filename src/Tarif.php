@@ -25,7 +25,10 @@ final class Tarif
 
     public static function prixNuit(int $prixBase, string $nuit): int
     {
-        return $prixBase;
+        $jourSemaine = Dates::lire($nuit)->format('N');
+        $weekEnd = ($jourSemaine === '5' || $jourSemaine === '6') ? 120 : 100;
+
+        return intdiv($prixBase * self::coefficientSaison($nuit) * $weekEnd + 5000, 10000);
     }
 
     public static function sejourMinimal(array $nuits): int

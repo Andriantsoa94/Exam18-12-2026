@@ -44,6 +44,7 @@ Les routes de `public/index.php` restent courtes : elles appellent seulement ces
 | 9 | 2.4 | Duree, adulte et capacite fausses en meme temps | Les trois refus s'affichent ensemble | curl : Ylang 31 nuits, 0 adulte, 6 enfants |
 | 10 | R5 | Haute saison a cheval sur deux annees (15 decembre au 5 janvier) | On teste MM-JJ >= 12-15 ou <= 01-05 | php : 31 decembre et 5 janvier donnent 150, 6 janvier donne 100 |
 | 11 | R5 | Nuit du 15 septembre (derniere nuit de haute saison) | Haute saison, car les bornes sont incluses | php : 15 septembre vrai, 16 septembre faux |
+| 12 | R6 | Prix avec une moitie d'ariary (1 Ar en haute saison = 1,5) | Arrondi a 2, la moitie va vers le haut | php : prixNuit(1, 10 aout) donne 2 |
 
 ## Table de décision de l'annulation
 

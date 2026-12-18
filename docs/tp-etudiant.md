@@ -195,8 +195,8 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 **Niveau 2**
 - [x] R5 : `coefficientSaison` (150 / 120 / 100, bornes incluses)
 - [x] `estHauteSaison`
-- [ ] R6 : `prixNuit` avec week-end (vendredi, samedi) et arrondi entier
-- [ ] Prix vérifiés : 180 000 / 216 000 / 324 000
+- [x] R6 : `prixNuit` avec week-end (vendredi, samedi) et arrondi entier
+- [x] Prix vérifiés : 180 000 / 216 000 / 324 000
 - [ ] R7 : `sejourMinimal` (5 / 3 / 1)
 - [ ] Séjour minimal vérifié : 24 → 27 déc. refus, 14 → 16 juil. refus, 20 → 23 déc. accepté
 - [ ] `tests/A-tarif.php` écrit
