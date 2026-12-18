@@ -26,15 +26,13 @@ subtitle: "Projet de départ à modifier, en binôme"
 | Fichier | Propriétaire | Règles |
 |---|---|---|
 | `public/index.php` | **commun, figé après l'étape 0** | les 4 routes |
-| `src/Catalogue.php` | **commun, figé après l'étape 0** | lecture d'un bungalow |
 | `src/Validation.php` | **A** | R1, R3, R4, bungalow inexistant |
 | `src/Tarif.php` | **A** | R5, R6, R7 |
 | `src/Annulation.php` | **A** | R13, R14, refus d'annulation |
 | `bonus-declencheur.sql` | **A** | Bonus B |
 | `src/Disponibilite.php` | **B** | R2 (+ Bonus A : prochaine arrivée libre) |
-| `src/Clients.php` | **B** | R9 (comptage des séjours terminés) |
-| `src/Remises.php` | **B** | R8, R9 (applicabilité), R10, R11, R12 |
-| `src/Devis.php` | **B** | enchaînement du devis (§ 2.4) |
+| `src/Remises.php` | **B** | R8, R9 (séjours terminés et applicabilité), R10, R11, R12 |
+| `src/Devis.php` | **B** | lecture d'un bungalow, enchaînement du devis (§ 2.4) |
 | `src/Reservations.php` | **B** | R15, enregistrement |
 | `concurrence.php` | **B** | preuve de concurrence |
 | `tests/A-*.php` / `tests/B-*.php` | A / B | tests personnels |
@@ -65,25 +63,6 @@ subtitle: "Projet de départ à modifier, en binôme"
 
 Espace de noms : `Bungalows`. Dates : chaînes `AAAA-MM-JJ`. Montants : `int`. **La date du jour est toujours un paramètre `$jour`.**
 
-**Commun – `Catalogue`** (codé entièrement à l'étape 0) :
-```php
-final class Catalogue {
-    /** Le bungalow (id, nom, capacite, prix_base) ou null s'il n'existe pas. */
-    public static function bungalow(PDO $db, int $id): ?array {
-        $st = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
-        $st->execute([$id]);
-        return $st->fetch() ?: null;
-    }
-}
-```
-
-**A – `Validation`**
-```php
-/** Liste des refus (textes clairs). Date invalide => SEUL ce refus. Liste vide = demande valide. */
-public static function verifier(?array $bungalow, array $demande, string $jour): array
-// bouchon : return [];
-```
-
 **A – `Tarif`**
 ```php
 public static function coefficientSaison(string $nuit): int      // 100, 120 ou 150     — bouchon : return 100;
@@ -110,14 +89,10 @@ public static function estLibre(PDO $db, int $idBungalow, string $arrivee, strin
 public static function prochaineArrivee(PDO $db, int $idBungalow, int $nbNuits, string $debut): ?string
 ```
 
-**B – `Clients`**
+**B – `Remises`** (`remise`, `taxe`, `acompte` sont pures : testables avec les sous-totaux du tableau du niveau 2, **sans attendre `Tarif`**)
 ```php
-/** Nombre de réservations CONFIRMEE avec depart <= $jour, courriel comparé en trim + minuscules. */
+/** Nombre de réservations CONFIRMEE avec depart <= $jour, courriel comparé en trim + minuscules (R9). */
 public static function sejoursTermines(PDO $db, string $email, string $jour): int   // bouchon : return 0;
-```
-
-**B – `Remises`** (fonctions pures : testables avec les sous-totaux du tableau du niveau 2, **sans attendre `Tarif`**)
-```php
 /** ['type' => 'aucune'|'longue durée'|'fidélité', 'pourcentage' => int, 'montant' => int] (R8, R9, R10) */
 public static function remise(int $sousTotal, int $nbNuits, int $nbSejoursTermines, bool $auMoinsUneNuitHaute): array
 public static function taxe(int $adultes, int $nbNuits): int                         // R11
@@ -126,12 +101,14 @@ public static function acompte(int $net, string $arrivee, string $jour): int    
 
 **B – `Devis`** (le chef d'orchestre ; il appelle les méthodes de A, bouchons compris)
 ```php
+/** Le bungalow (id, nom, capacite, prix_base) ou null s'il n'existe pas. Codé entièrement à l'étape 0. */
+public static function bungalow(PDO $db, int $id): ?array
 /** Format attendu par la vue : ['erreurs'=>[], 'lignes'=>[[libellé, valeur]], 'detail'=>[[nuit, prix]],
  *  'reservable'=>bool, 'montants'=>['net'=>int,'taxe'=>int,'acompte'=>int]]  ('montants' sert à Reservations) */
 public static function etablir(PDO $db, array $demande, string $jour): array
 ```
 Enchaînement (écrit dès l'étape 0, il ne bougera plus) :
-`Catalogue::bungalow` → `Validation::verifier` → si erreurs : stop → `Tarif::sejourMinimal` + `Disponibilite::estLibre` (les deux refus ensemble) → si erreurs : stop → `Tarif::prixNuit` pour chaque nuit → sous-total → `Clients::sejoursTermines` → `Remises::remise` → net → `Remises::taxe` → total → `Remises::acompte`.
+`Devis::bungalow` → `Validation::verifier` → si erreurs : stop → `Tarif::sejourMinimal` + `Disponibilite::estLibre` (les deux refus ensemble) → si erreurs : stop → `Tarif::prixNuit` pour chaque nuit → sous-total → `Remises::sejoursTermines` → `Remises::remise` → net → `Remises::taxe` → total → `Remises::acompte`.
 
 **B – `Reservations`**
 ```php
@@ -179,7 +156,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 |---|---|---|
 | 0 | Étape 0 ensemble (squelette, contrats, bouchons, routes) | Étape 0 ensemble |
 | 1 | `Validation` : R1, R3, R4, bungalow inexistant, ordre des refus (§ 2.4) | `Disponibilite::estLibre` (R2, requête SQL unique, `$ignorerId`), `Devis` niveau 1, questions 1 et 2 |
-| 2 | `Tarif` : R5, R6, R7 | `Clients` + `Remises` : R8 à R12 ; `Devis` complet (affichage du devis et du détail), questions 3 et 4 |
+| 2 | `Tarif` : R5, R6, R7 | `Remises` : R8 à R12 ; `Devis` complet (affichage du devis et du détail), questions 3 et 4 |
 | 3 | `Annulation` : R13, R14, refus d'annulation ; table de décision ; questions 5 et 6 | `Reservations` : R15 (`BEGIN IMMEDIATE`, `try/finally`) ; `concurrence.php` ; question 7 |
 | Bonus | Bonus B (`bonus-declencheur.sql`) + question bonus | Bonus A (`Disponibilite::prochaineArrivee`) |
 | Fin | Ses sections de `../NOTES.md`, ses captures, ses journaux | Ses sections de `../NOTES.md`, ses captures, ses journaux |
@@ -194,7 +171,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] B a cloné le dépôt
 - [x] Namespaces corrigés en `Bungalows` (`Base.php`, `Dates.php`, `use` de `index.php`)
 - [x] Fichiers de `src/` créés avec les bouchons du § 0.4
-- [x] `Catalogue::bungalow` codé
+- [x] `Devis::bungalow` codé
 - [x] 4 routes écrites dans `public/index.php`
 - [x] `composer dump-autoload` + page testée : « Calculer » affiche « Demande acceptable »
 - [x] Commit `Squelette : contrats et bouchons` poussé
@@ -263,7 +240,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [ ] Commits poussés et notés dans le journal
 
 **Niveau 2**
-- [ ] R9 : `Clients::sejoursTermines` (courriel trim + minuscules, `depart <= jour`, `CONFIRMEE`)
+- [ ] R9 : `Remises::sejoursTermines` (courriel trim + minuscules, `depart <= jour`, `CONFIRMEE`)
 - [ ] R8 : remise longue durée 10 % / 15 %
 - [ ] R9 : remise fidélité 5 % / 8 %, non applicable en haute saison
 - [ ] R10 : la plus forte, égalité → longue durée, arrondi entier

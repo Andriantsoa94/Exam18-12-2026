@@ -7,11 +7,16 @@ use PDO;
 
 final class Devis
 {
-    /** Format attendu par la vue : ['erreurs'=>[], 'lignes'=>[[libellé, valeur]], 'detail'=>[[nuit, prix]],
-     *  'reservable'=>bool, 'montants'=>['net'=>int,'taxe'=>int,'acompte'=>int]]  ('montants' sert à Reservations) */
+    public static function bungalow(PDO $db, int $id): ?array
+    {
+        $st = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
+        $st->execute([$id]);
+        return $st->fetch() ?: null;
+    }
+
     public static function etablir(PDO $db, array $demande, string $jour): array
     {
-        $bungalow = Catalogue::bungalow($db, (int) ($demande['id_bungalow'] ?? 0));
+        $bungalow = self::bungalow($db, (int) ($demande['id_bungalow'] ?? 0));
         $erreurs = Validation::verifier($bungalow, $demande, $jour);
         if (!empty($erreurs)) {
             return [
@@ -60,7 +65,7 @@ final class Devis
         }
 
         $nbNuits = count($nuits);
-        $nbSejoursTermines = Clients::sejoursTermines($db, (string) ($demande['email'] ?? ''), $jour);
+        $nbSejoursTermines = Remises::sejoursTermines($db, (string) ($demande['email'] ?? ''), $jour);
         $remise = Remises::remise($sousTotal, $nbNuits, $nbSejoursTermines, $auMoinsUneNuitHaute);
         $net = $sousTotal - (int) $remise['montant'];
         $taxe = Remises::taxe((int) ($demande['adultes'] ?? 0), $nbNuits);

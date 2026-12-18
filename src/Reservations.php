@@ -7,8 +7,6 @@ use PDO;
 
 final class Reservations
 {
-    /** BEGIN IMMEDIATE ; Devis::etablir ; INSERT si reservable ; COMMIT / ROLLBACK dans tous les cas (try/finally).
-     *  retour : ['message' => ['type'=>..., 'texte'=>...], 'resultat' => <résultat de Devis::etablir>] */
     public static function reserver(PDO $db, array $demande, string $jour): array
     {
         return [
