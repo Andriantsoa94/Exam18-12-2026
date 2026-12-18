@@ -26,6 +26,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 5   | 13h27               | Antigravity (Gemini 4 Hydrogen) | Écriture de `tests/B-devis.php`, correction `Clients::sejoursTermines` dans `Devis.php` et mise à jour checklist | Gardée | Aucune | Exécution `php tests/B-devis.php` : 11/11 tests réussis | `3e6d272` |
 | 6   | 14h52               | Antigravity (Gemini 4 Hydrogen) | Implémentation de `Reservations::reserver` (R15 : `BEGIN IMMEDIATE`, `try/finally`) et `tests/B-reservations.php` | Gardée | Aucune | Exécution `php tests/B-reservations.php` : 6/6 tests réussis | `c4b8df1` |
 | 7   | 15h00               | Antigravity (Gemini 4 Hydrogen) | Écriture de `concurrence.php` (`a` sans verrou, `b1` verrou actif, `b2` séquentiel) | Modifiée | Ajout de `(b1)` avec `BEGIN IMMEDIATE` ouvert sur `$db1` et simplification des commentaires | Exécution `php concurrence.php` : `(a)` 2 résa, `(b1)` locked, `(b2)` R1=ok/R2=erreur | `538ea42` |
+| 8   | 16h25               | Antigravity (Gemini 4 Hydrogen) | Application de mes instructions et remarques de nettoyage sur les branches `nettoyage/relecture-3` et `nettoyage/relecture-3-tests` | Modifiée | Instructions, remarques et correctifs dictés par moi (l'IA n'a fait qu'appliquer) | Tous les tests `B-*.php` et `concurrence.php` passent | `c2adeb5` |
 
 ## Bilan personnel (trois à cinq lignes)
 
