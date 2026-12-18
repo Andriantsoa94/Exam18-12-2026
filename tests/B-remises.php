@@ -1,50 +1,88 @@
 <?php
 declare(strict_types=1);
 
-require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/B-outils.php';
 
 use Bungalows\Remises;
 
-$echecs = 0;
-$total = 0;
-
-$verifier = function (string $nom, mixed $attendu, mixed $obtenu) use (&$echecs, &$total): void {
-    $total++;
-    if ($obtenu === $attendu) {
-        echo "OK   - {$nom}\n";
-    } else {
-        $echecs++;
-        echo "FAIL - {$nom} (attendu=" . json_encode($attendu) . ", obtenu=" . json_encode($obtenu) . ")\n";
-    }
-};
-
 $jourDefaut = '2026-12-18';
 
-// Exemples A à H (+ D2) du tableau Niveau 2
 $exemples = [
-    // [nom, sousTotal, nuits, sejoursTermines, hauteSaison, adultes, arrivee, jour, expType, expPct, expMontant, expNet, expTaxe, expAcompte]
-    ['A  (Vanille 4->7 fev, inconnu)', 612000, 3, 0, false, 2, '2027-02-04', $jourDefaut, 'aucune', 0, 0, 612000, 12000, 184000],
-    ['B  (Vanille 8->15 fev, inconnu)', 1332000, 7, 0, false, 2, '2027-02-08', $jourDefaut, 'longue durée', 10, 133200, 1198800, 28000, 360000],
-    ['C  (idem B, faly 8% vs longue duree 10%)', 1332000, 7, 5, false, 2, '2027-02-08', $jourDefaut, 'longue durée', 10, 133200, 1198800, 28000, 360000],
-    ['D  (Vanille 8->13 fev, faly 8%, 3 ad)', 936000, 5, 5, false, 3, '2027-02-08', $jourDefaut, 'fidélité', 8, 74880, 861120, 30000, 259000],
-    ['D2 (Vanille 8->13 fev, rakoto 5%)', 936000, 5, 2, false, 2, '2027-02-08', $jourDefaut, 'fidélité', 5, 46800, 889200, 20000, 267000],
-    ['E  (Vanille 13->18 juil, faly, haute saison)', 1350000, 5, 5, true, 2, '2027-07-13', $jourDefaut, 'aucune', 0, 0, 1350000, 20000, 405000],
-    ['F  (Baobab 1->15 mars, inconnu, 14 nuits)', 3700000, 14, 0, false, 2, '2027-03-01', $jourDefaut, 'longue durée', 15, 555000, 3145000, 28000, 944000],
-    ['G  (Baobab 1->11 mars, jour 2027-02-26 < 7j)', 2600000, 10, 0, false, 2, '2027-03-01', '2027-02-26', 'longue durée', 10, 260000, 2340000, 28000, 2340000],
-    ['H  (Vanille 28 dec->3 jan, inconnu, 2 ad)', 1728000, 6, 0, true, 2, '2027-12-28', $jourDefaut, 'aucune', 0, 0, 1728000, 24000, 519000],
+    [
+        'nom' => 'A  (Vanille 4->7 fev, inconnu)',
+        'sousTotal' => 612000, 'nuits' => 3, 'sejours' => 0, 'haute' => false,
+        'adultes' => 2, 'arrivee' => '2027-02-04', 'jour' => $jourDefaut,
+        'remise' => ['type' => 'aucune', 'pourcentage' => 0, 'montant' => 0],
+        'net' => 612000, 'taxe' => 12000, 'acompte' => 184000,
+    ],
+    [
+        'nom' => 'B  (Vanille 8->15 fev, inconnu)',
+        'sousTotal' => 1332000, 'nuits' => 7, 'sejours' => 0, 'haute' => false,
+        'adultes' => 2, 'arrivee' => '2027-02-08', 'jour' => $jourDefaut,
+        'remise' => ['type' => 'longue durée', 'pourcentage' => 10, 'montant' => 133200],
+        'net' => 1198800, 'taxe' => 28000, 'acompte' => 360000,
+    ],
+    [
+        'nom' => 'C  (idem B, faly 8% vs longue duree 10%)',
+        'sousTotal' => 1332000, 'nuits' => 7, 'sejours' => 5, 'haute' => false,
+        'adultes' => 2, 'arrivee' => '2027-02-08', 'jour' => $jourDefaut,
+        'remise' => ['type' => 'longue durée', 'pourcentage' => 10, 'montant' => 133200],
+        'net' => 1198800, 'taxe' => 28000, 'acompte' => 360000,
+    ],
+    [
+        'nom' => 'D  (Vanille 8->13 fev, faly 8%, 3 ad)',
+        'sousTotal' => 936000, 'nuits' => 5, 'sejours' => 5, 'haute' => false,
+        'adultes' => 3, 'arrivee' => '2027-02-08', 'jour' => $jourDefaut,
+        'remise' => ['type' => 'fidélité', 'pourcentage' => 8, 'montant' => 74880],
+        'net' => 861120, 'taxe' => 30000, 'acompte' => 259000,
+    ],
+    [
+        'nom' => 'D2 (Vanille 8->13 fev, rakoto 5%)',
+        'sousTotal' => 936000, 'nuits' => 5, 'sejours' => 2, 'haute' => false,
+        'adultes' => 2, 'arrivee' => '2027-02-08', 'jour' => $jourDefaut,
+        'remise' => ['type' => 'fidélité', 'pourcentage' => 5, 'montant' => 46800],
+        'net' => 889200, 'taxe' => 20000, 'acompte' => 267000,
+    ],
+    [
+        'nom' => 'E  (Vanille 13->18 juil, faly, haute saison)',
+        'sousTotal' => 1350000, 'nuits' => 5, 'sejours' => 5, 'haute' => true,
+        'adultes' => 2, 'arrivee' => '2027-07-13', 'jour' => $jourDefaut,
+        'remise' => ['type' => 'aucune', 'pourcentage' => 0, 'montant' => 0],
+        'net' => 1350000, 'taxe' => 20000, 'acompte' => 405000,
+    ],
+    [
+        'nom' => 'F  (Baobab 1->15 mars, inconnu, 14 nuits)',
+        'sousTotal' => 3700000, 'nuits' => 14, 'sejours' => 0, 'haute' => false,
+        'adultes' => 2, 'arrivee' => '2027-03-01', 'jour' => $jourDefaut,
+        'remise' => ['type' => 'longue durée', 'pourcentage' => 15, 'montant' => 555000],
+        'net' => 3145000, 'taxe' => 28000, 'acompte' => 944000,
+    ],
+    [
+        'nom' => 'G  (Baobab 1->11 mars, jour 2027-02-26 < 7j)',
+        'sousTotal' => 2600000, 'nuits' => 10, 'sejours' => 0, 'haute' => false,
+        'adultes' => 2, 'arrivee' => '2027-03-01', 'jour' => '2027-02-26',
+        'remise' => ['type' => 'longue durée', 'pourcentage' => 10, 'montant' => 260000],
+        'net' => 2340000, 'taxe' => 28000, 'acompte' => 2340000,
+    ],
+    [
+        'nom' => 'H  (Vanille 28 dec->3 jan, inconnu, 2 ad)',
+        'sousTotal' => 1728000, 'nuits' => 6, 'sejours' => 0, 'haute' => true,
+        'adultes' => 2, 'arrivee' => '2027-12-28', 'jour' => $jourDefaut,
+        'remise' => ['type' => 'aucune', 'pourcentage' => 0, 'montant' => 0],
+        'net' => 1728000, 'taxe' => 24000, 'acompte' => 519000,
+    ],
 ];
 
-foreach ($exemples as [$nom, $st, $nuits, $sej, $haute, $ad, $arr, $j, $eType, $ePct, $eMont, $eNet, $eTaxe, $eAc]) {
-    $r = Remises::remise($st, $nuits, $sej, $haute);
-    $net = $st - $r['montant'];
-    $taxe = Remises::taxe($ad, $nuits);
-    $acompte = Remises::acompte($net, $arr, $j);
+foreach ($exemples as $ex) {
+    $r = Remises::remise($ex['sousTotal'], $ex['nuits'], $ex['sejours'], $ex['haute']);
+    $net = $ex['sousTotal'] - $r['montant'];
+    $taxe = Remises::taxe($ex['adultes'], $ex['nuits']);
+    $acompte = Remises::acompte($net, $ex['arrivee'], $ex['jour']);
 
-    $verifier("{$nom} - remise", ['type' => $eType, 'pourcentage' => $ePct, 'montant' => $eMont], $r);
-    $verifier("{$nom} - net", $eNet, $net);
-    $verifier("{$nom} - taxe", $eTaxe, $taxe);
-    $verifier("{$nom} - acompte", $eAc, $acompte);
+    verifier("{$ex['nom']} - remise", $ex['remise'], $r);
+    verifier("{$ex['nom']} - net", $ex['net'], $net);
+    verifier("{$ex['nom']} - taxe", $ex['taxe'], $taxe);
+    verifier("{$ex['nom']} - acompte", $ex['acompte'], $acompte);
 }
 
-echo "\nTotal : " . ($total - $echecs) . "/{$total} tests reussis.\n";
-exit($echecs > 0 ? 1 : 0);
+bilan();
