@@ -27,6 +27,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 5 | R3 | Nombre d'enfants impair | Un enfant seul compte pour une place entiere | curl : Ylang 2/1 refuse et Vanille 2/5 refuse |
 | 6 | R4 | Sejour de 30 nuits pile | Accepte, le refus commence a 31 nuits | curl : Baobab 30 nuits accepte, 31 nuits refuse |
 | 7 | R4 | Seulement des enfants, sans adulte | Refus meme si la capacite suffit | curl : Vanille 0/1 refuse |
+| 8 | 2.4 | Numero de bungalow inexistant (99) | Refus, et la capacite n'est pas controlee | curl : bungalow 99 refuse |
 
 ## Table de décision de l'annulation
 
