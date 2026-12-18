@@ -22,6 +22,9 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 |---|---|---|---|---|
 | 1 | R1 | Arrivée le 30 février 2027(impossible a ecire) | Message: Refus « date invalide » | Vanille 2027-02-30 → 2027-03-04 dans http://localhost:8000/devis en post |
 | 2 | R1 | Arrive a temps le jour farany | Accepte mais refus si arrivee < jour | curl : le 17 refus, le 18 accepté |
+| 3 | R1 | Départ le jour de l'arrivée (0 nuit) | Refus refus si depart <= arrivee | curl : 10 → 10 refus, 10 → 11 accepté |
+| 4 | R1 | Date invalide avec d'autres erreurs | Seul le refus de date s'affiche | curl : 30 fevrier avec 0 adulte |
+| 5 | R3 | Nombre d'enfants impair | Un enfant seul compte pour une place entiere | curl : Ylang 2/1 refuse et Vanille 2/5 refuse |
 
 ## Table de décision de l'annulation
 
