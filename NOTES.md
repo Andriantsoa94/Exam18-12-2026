@@ -46,6 +46,7 @@ Les routes de `public/index.php` restent courtes : elles appellent seulement ces
 | 11 | R5 | Nuit du 15 septembre (derniere nuit de haute saison) | Haute saison, car les bornes sont incluses | php : 15 septembre vrai, 16 septembre faux |
 | 12 | R6 | Prix avec une moitie d'ariary (1 Ar en haute saison = 1,5) | Arrondi a 2, la moitie va vers le haut | php : prixNuit(1, 10 aout) donne 2 |
 | 13 | R7 | Sejour du 1er au 3 janvier (seule la nuit du 1er est dans la periode de Noel) | 5 nuits minimum, car une seule nuit suffit | curl : 1 -> 3 janvier 2028 refuse |
+| 14 | R13 | Annulation apres la date d'arrivee (jours negatifs) | Penalite de 100 % | php : arrivee le 10 janvier, annule le 12, donne 100 % |
 
 ## Table de décision de l'annulation
 
