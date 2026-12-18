@@ -22,6 +22,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 1   | 11h37               | Antigravity (Gemini 4 Hydrogen) | Finalisation de l'étape 0 (squelette : `composer.json`, routes dans `public/index.php`, contrats et bouchons dans `src/`, liste de contrôle) | Gardée                                   | Aucune                                                  | `composer dump-autoload` + test `GET /` (200) et `POST /devis` (« Demande acceptable ») | `7ee2ea1`    |
 | 2   | 12h35               | Antigravity (Gemini 4 Hydrogen) | Écriture des jeux d'essai d'occupation niveau 1 dans `tests/B-disponibilite.php` (Rakoto, Rasoa, fermeture Vanille, `$ignorerId`, annulation) | Gardée | Aucune | Exécution `php tests/B-disponibilite.php` : 12/12 tests réussis | `be4a13e` |
 | 3   | 12h49               | Antigravity (Gemini 4 Hydrogen) | Implémentation de `Clients::sejoursTermines` (R9) et écriture de `tests/B-clients.php` | Gardée | Aucune | Exécution `php tests/B-clients.php` : 8/8 tests réussis | `39ca6d6` |
+| 4   | 13h16               | Antigravity (Gemini 4 Hydrogen) | Implémentation de `Remises` (R8-R12 : `remise`, `taxe`, `acompte`) et écriture de `tests/B-remises.php` (exemples A à H) | Gardée | Aucune | Exécution `php tests/B-remises.php` : 36/36 tests réussis | `a9cc1a5` |
 
 ## Bilan personnel (trois à cinq lignes)
 
