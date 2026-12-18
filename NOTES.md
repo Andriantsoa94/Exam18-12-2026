@@ -10,7 +10,7 @@
 | 1      | Validation (R1, R3, R4)  | Disponibilité (R2)                           |
 | 2      | Tarif (R5 à R7)         | Remises, taxe, acompte (R8 à R12)            |
 | 3      | Annulation (R13, R14)    | Réservation sûre (R15), `concurrence.php` |
-| Bonus  | Déclencheur SQL (B)     | Prochaine arrivée libre (A)                  |
+| Bonus  | Déclencheur SQL (B)     | Prochaine arrivée libre z(A)                  |
 
 ## Architecture choisie
 
@@ -26,6 +26,8 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 4 | R1 | Date invalide avec d'autres erreurs | Seul le refus de date s'affiche | curl : 30 fevrier avec 0 adulte |
 | 5 | R3 | Nombre d'enfants impair | Un enfant seul compte pour une place entiere | curl : Ylang 2/1 refuse et Vanille 2/5 refuse |
 | 6 | R4 | Sejour de 30 nuits pile | Accepte, le refus commence a 31 nuits | curl : Baobab 30 nuits accepte, 31 nuits refuse |
+| 7 | R4 | Seulement des enfants, sans adulte | Refus meme si la capacite suffit | curl : Vanille 0/1 refuse |
+| 8 | 2.4 | Numero de bungalow inexistant (99) | Refus, et la capacite n'est pas controlee | curl : bungalow 99 refuse |
 
 ## Table de décision de l'annulation
 

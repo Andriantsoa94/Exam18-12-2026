@@ -26,7 +26,12 @@ final class Validation
         if ($nbNuits > 30) {
             $erreurs[] = "Sejour trop long : {$nbNuits} nuits pour 30 au plus";
         }
-        if ($bungalow !== null) {
+        if ((int) $demande['adultes'] < 1) {
+            $erreurs[] = "Il faut au moins un adulte";
+        }
+        if ($bungalow === null) {
+            $erreurs[] = "Bungalow inexistant";
+        } else {
             $enfants = (int) $demande['enfants'];
             $places = (int) $demande['adultes'] + ($enfants + $enfants % 2) / 2;
             if ($places > (int) $bungalow['capacite']) {
