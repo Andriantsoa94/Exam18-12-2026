@@ -45,6 +45,7 @@ Les routes de `public/index.php` restent courtes : elles appellent seulement ces
 | 10 | R5 | Haute saison a cheval sur deux annees (15 decembre au 5 janvier) | On teste MM-JJ >= 12-15 ou <= 01-05 | php : 31 decembre et 5 janvier donnent 150, 6 janvier donne 100 |
 | 11 | R5 | Nuit du 15 septembre (derniere nuit de haute saison) | Haute saison, car les bornes sont incluses | php : 15 septembre vrai, 16 septembre faux |
 | 12 | R6 | Prix avec une moitie d'ariary (1 Ar en haute saison = 1,5) | Arrondi a 2, la moitie va vers le haut | php : prixNuit(1, 10 aout) donne 2 |
+| 13 | R7 | Sejour du 1er au 3 janvier (seule la nuit du 1er est dans la periode de Noel) | 5 nuits minimum, car une seule nuit suffit | curl : 1 -> 3 janvier 2028 refuse |
 
 ## Table de décision de l'annulation
 
