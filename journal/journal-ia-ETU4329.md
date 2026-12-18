@@ -2,7 +2,7 @@
 
 **Nom et prénom :** NOM Prénom
 **Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Binôme avec :** RALAMBOHARISON Voa-Hary Andriantsoa (ETU4320)
 
 ## Règle
 
