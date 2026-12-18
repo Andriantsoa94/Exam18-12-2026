@@ -49,6 +49,7 @@ Les routes de `public/index.php` restent courtes : elles appellent seulement ces
 | 14 | R13 | Annulation apres la date d'arrivee (jours negatifs) | Penalite de 100 % | php : arrivee le 10 janvier, annule le 12, donne 100 % |
 | 15 | R14 | Meme delai de 13 jours, arrivee le 14 ou le 15 juillet | 30 % le 14 juillet, 70 % le 15 juillet car les seuils sont doubles | php : 14 juillet donne 30 %, 15 juillet donne 70 % |
 | 16 | R13 | Penalite superieure a la somme versee | Remboursement 0 et le client doit le reste | php : Rakoto 70 %, penalite 319 200, reste du 182 200 |
+| 17 | 2.4 | Annulation d'une reservation | UPDATE en statut ANNULEE, jamais de DELETE | php : 10 lignes avant et apres l'annulation |
 
 ## Table de décision de l'annulation
 
