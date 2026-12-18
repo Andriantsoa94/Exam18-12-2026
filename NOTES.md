@@ -28,6 +28,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 6 | R4 | Sejour de 30 nuits pile | Accepte, le refus commence a 31 nuits | curl : Baobab 30 nuits accepte, 31 nuits refuse |
 | 7 | R4 | Seulement des enfants, sans adulte | Refus meme si la capacite suffit | curl : Vanille 0/1 refuse |
 | 8 | 2.4 | Numero de bungalow inexistant (99) | Refus, et la capacite n'est pas controlee | curl : bungalow 99 refuse |
+| 9 | 2.4 | Duree, adulte et capacite fausses en meme temps | Les trois refus s'affichent ensemble | curl : Ylang 31 nuits, 0 adulte, 6 enfants |
 
 ## Table de décision de l'annulation
 
