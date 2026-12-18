@@ -49,12 +49,16 @@ Les routes de `public/index.php` restent courtes : elles appellent seulement ces
 
 ## Table de décision de l'annulation
 
-| Jours avant l'arrivée | Hors haute saison | Haute saison |
-| ---------------------- | ----------------- | ------------ |
-| 14 ou plus (28 ou plus en haute saison) | 0 % | 0 % |
-| 7 a 13 (14 a 27 en haute saison) | 30 % | 30 % |
-| 2 a 6 (4 a 13 en haute saison) | 70 % | 70 % |
-| 0 ou 1 (0 a 3 en haute saison), ou arrivee depassee | 100 % | 100 % |
+| Nuit d'arrivee | Jours avant l'arrivee | Penalite (% du net) | Cas de test |
+| -------------- | --------------------- | ------------------- | ----------- |
+| Hors haute saison | 14 ou plus | 0 % | Rakoto annule le 27 decembre 2026 (14 jours) |
+| Hors haute saison | 7 a 13 | 30 % | Rakoto annule le 3 janvier 2027 (7 jours) |
+| Hors haute saison | 2 a 6 | 70 % | Rakoto annule le 5 janvier 2027 (5 jours) |
+| Hors haute saison | 0 ou 1, ou arrivee depassee | 100 % | Rakoto annule le 9 janvier 2027 (1 jour) |
+| Haute saison | 28 ou plus | 0 % | Vanille 10 aout annule le 13 juillet 2027 (28 jours) |
+| Haute saison | 14 a 27 | 30 % | Vanille 10 aout annule le 27 juillet 2027 (14 jours) |
+| Haute saison | 4 a 13 | 70 % | Vanille 10 aout annule le 28 juillet et le 6 aout 2027 (13 et 4 jours) |
+| Haute saison | 0 a 3, ou arrivee depassee | 100 % | Vanille 10 aout annule le 7 aout 2027 (3 jours) |
 
 Seule la nuit d'arrivee decide si on prend les seuils de haute saison.
 
