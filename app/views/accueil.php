@@ -37,7 +37,7 @@ $s = $saisie;
 
 <section>
   <h2>Demande de séjour</h2>
-  <form method="post" action="/devis" class="grille">
+  <form method="post" action="/devis" class="grille"<?= $resultat ? ' onsubmit="return confirm(\'Un résultat est déjà affiché. Voulez-vous réévaluer le devis ?\');"' : '' ?>>
     <label>Bungalow
       <select name="id_bungalow">
         <?php foreach ($bungalows as $b): ?>
