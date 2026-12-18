@@ -8,10 +8,11 @@
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 1 | 14h45 | Claude Code (Claude Opus 5.5) | Ecrire coefficientSaison (R5) avec la haute saison qui passe d'une annee a l'autre | Gardee | Aucune | 16 dates aux bornes testees avec php, toutes correctes | |
-| 2 | 15h15 | Claude Code (Claude Opus 5.5) | Ecrire prixNuit (R6) avec le week-end et l'arrondi entier avec intdiv | Gardee | Aucune | Prix de l'enonce (180 000, 216 000, 324 000) et exemple A (612 000) | |
-| 3 | 16h00 | Claude Code (Claude Opus 5.5) | Generer le fichier de tests tests/A-tarif.php pour R5, R6 et R7 | Modifiee | Le test du 20 -> 23 decembre attendait 1, corrige a 3 car ces nuits sont en haute saison | php tests/A-tarif.php : 26/26 tests reussis | |
-| 4 | 17h15 | Claude Code (Claude Opus 5.5) | Ecrire montants() pour la penalite, le remboursement et le reste du avec l'arrondi intdiv | Gardee | Aucune | Les 6 cas d'annulation de l'enonce donnent les bons montants | |
+| 1 | 13h53 | Claude Code (Claude Opus 5.5) | Ecrire coefficientSaison (R5) avec la haute saison qui passe d'une annee a l'autre | Gardee | Aucune | 16 dates aux bornes testees avec php, toutes correctes | |
+| 2 | 14h10 | Claude Code (Claude Opus 5.5) | Ecrire prixNuit (R6) avec le week-end et l'arrondi entier avec intdiv | Gardee | Aucune | Prix de l'enonce (180 000, 216 000, 324 000) et exemple A (612 000) | |
+| 3 | 14h29 | Claude Code (Claude Opus 5.5) | Generer le fichier de tests tests/A-tarif.php pour R5, R6 et R7 | Modifiee | Le test du 20 -> 23 decembre attendait 1, corrige a 3 car ces nuits sont en haute saison | php tests/A-tarif.php : 26/26 tests reussis | |
+| 4 | 15h09 | Claude Code (Claude Opus 5.5) | Ecrire montants() pour la penalite, le remboursement et le reste du avec l'arrondi intdiv | Gardee | Aucune | Les 6 cas d'annulation de l'enonce donnent les bons montants | |
+| 5 | 15h37 | Claude Code (Claude Opus 5.5) | Remplir les lignes du journal de bord apres chaque tache | Modifiee | L'IA avait invente les heures (jusqu'a 2h d'avance), je les ai fait remplacer par les heures reelles des commits | Chaque heure comparee avec git log | |
 
 ## Bilan personnel
 
