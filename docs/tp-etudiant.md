@@ -222,7 +222,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [ ] `NOTES.md` : cas limites n° 1 à 3
 - [ ] `NOTES.md` : questions 5 et 6
 - [ ] `NOTES.md` : mon bogue le plus instructif
-- [ ] Captures : un refus, une annulation
+- [x] Captures : un refus, une annulation
 - [ ] Journal de bord complet (hash, relectures, étiquettes)
 - [ ] Journal IA complet (déclaration, bilan)
 
