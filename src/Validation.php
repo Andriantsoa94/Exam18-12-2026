@@ -22,6 +22,10 @@ final class Validation
         if ($demande['depart'] <= $demande['arrivee']) {
             $erreurs[] = "Depart doit etre apres arriver";
         }
+        $nbNuits = Dates::ecartJours($demande['arrivee'], $demande['depart']);
+        if ($nbNuits > 30) {
+            $erreurs[] = "Sejour trop long : {$nbNuits} nuits pour 30 au plus";
+        }
         if ($bungalow !== null) {
             $enfants = (int) $demande['enfants'];
             $places = (int) $demande['adultes'] + ($enfants + $enfants % 2) / 2;
