@@ -20,7 +20,7 @@ final class Clients
             SELECT COUNT(*)
             FROM reservation
             WHERE statut = 'CONFIRMEE'            -- confirmées uniquement
-              AND depart <= :jour                 -- terminées au plus tard à $jour
+              AND depart <= :jour                 -- terminées à la date du jour
               AND LOWER(TRIM(email)) = :email     -- insensible à la casse et aux espaces
         ";
 
