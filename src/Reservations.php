@@ -16,7 +16,11 @@ final class Reservations
             try {
                 $db->exec('BEGIN IMMEDIATE');
                 $ouverte = true;
-            } catch (PDOException) {
+            } catch (PDOException $e) {
+                // 5 = SQLITE_BUSY, 6 = SQLITE_LOCKED : une autre connexion tient le verrou d'écriture
+                if (!in_array($e->errorInfo[1] ?? 0, [5, 6], true)) {
+                    throw $e;
+                }
                 return [
                     'message' => ['type' => 'erreur', 'texte' => 'Réservation en cours par un autre client, veuillez réessayer.'],
                     'resultat' => null,
@@ -41,7 +45,7 @@ final class Reservations
                 'resultat' => ['reservable' => false] + $resultat,
             ];
         } finally {
-            if ($ouverte && $db->inTransaction()) {
+            if ($ouverte) {
                 $db->exec('ROLLBACK');
             }
         }
