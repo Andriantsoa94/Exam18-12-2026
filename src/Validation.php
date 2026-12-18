@@ -15,7 +15,12 @@ final class Validation
             return $erreursDates;
         }
 
-        return [];
+        $erreurs = [];
+        if ($demande['arrivee'] < $jour) {
+            $erreurs[] = "Arriver {$demande['arrivee']} dans le passe mais doit etre plus recent";
+        }
+
+        return $erreurs;
     }
 
     private static function verifierDates(string $arrivee, string $depart): array
