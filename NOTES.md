@@ -1,37 +1,80 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** RALAMBOHARISON Voa-Hary Andriantsoa (A) et RAHARINOSY Rindra Fitahiana (B)
+**Groupe / classe : P18 S5**
 
 ## Répartition du travail
 
-| Niveau | Personne A | Personne B |
-|---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| Niveau | Personne A (Andriantsoa) | Personne B (Rindra)                           |
+| ------ | ------------------------ | --------------------------------------------- |
+| 1      | Validation (R1, R3, R4)  | Disponibilité (R2)                           |
+| 2      | Tarif (R5 à R7)         | Remises, taxe, acompte (R8 à R12)            |
+| 3      | Annulation (R13, R14)    | Réservation sûre (R15), `concurrence.php` |
+| Bonus  | Déclencheur SQL (B)     | Prochaine arrivée libre z(A)                  |
 
 ## Architecture choisie
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
+- `Base` : ouvre la base SQLite (fourni).
+- `Dates` : outils sur les dates (fourni).
+- `Validation` : verifie la demande (dates, passe, duree, adulte, capacite, bungalow).
+- `Disponibilite` : verifie qu'aucune reservation ou fermeture ne bloque le sejour.
+- `Tarif` : donne la saison, le prix d'une nuit et le sejour minimal.
+- `Clients` : compte les sejours termines d'un client.
+- `Remises` : calcule la remise, la taxe et l'acompte.
+- `Devis` : enchaine les controles et le calcul du devis pour la page.
+- `Reservations` : enregistre une reservation dans une transaction protegee.
+- `Annulation` : calcule la penalite et annule une reservation.
+
+Les routes de `public/index.php` restent courtes : elles appellent seulement ces classes.
+
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | R1 | Arrivée le 30 février 2027(impossible a ecire) | Message: Refus « date invalide » | Vanille 2027-02-30 → 2027-03-04 dans http://localhost:8000/devis en post |
+| 2 | R1 | Arrive a temps le jour farany | Accepte mais refus si arrivee < jour | curl : le 17 refus, le 18 accepté |
+| 3 | R1 | Départ le jour de l'arrivée (0 nuit) | Refus refus si depart <= arrivee | curl : 10 → 10 refus, 10 → 11 accepté |
+| 4 | R1 | Date invalide avec d'autres erreurs | Seul le refus de date s'affiche | curl : 30 fevrier avec 0 adulte |
+| 5 | R3 | Nombre d'enfants impair | Un enfant seul compte pour une place entiere | curl : Ylang 2/1 refuse et Vanille 2/5 refuse |
+| 6 | R4 | Sejour de 30 nuits pile | Accepte, le refus commence a 31 nuits | curl : Baobab 30 nuits accepte, 31 nuits refuse |
+| 7 | R4 | Seulement des enfants, sans adulte | Refus meme si la capacite suffit | curl : Vanille 0/1 refuse |
+| 8 | 2.4 | Numero de bungalow inexistant (99) | Refus, et la capacite n'est pas controlee | curl : bungalow 99 refuse |
+| 9 | 2.4 | Duree, adulte et capacite fausses en meme temps | Les trois refus s'affichent ensemble | curl : Ylang 31 nuits, 0 adulte, 6 enfants |
 
 ## Table de décision de l'annulation
 
 | Jours avant l'arrivée | Hors haute saison | Haute saison |
-|---|---|---|
-| | | |
+| ---------------------- | ----------------- | ------------ |
+| 14 ou plus (28 ou plus en haute saison) | 0 % | 0 % |
+| 7 a 13 (14 a 27 en haute saison) | 30 % | 30 % |
+| 2 a 6 (4 a 13 en haute saison) | 70 % | 70 % |
+| 0 ou 1 (0 a 3 en haute saison), ou arrivee depassee | 100 % | 100 % |
+
+Seule la nuit d'arrivee decide si on prend les seuils de haute saison.
 
 ## Réponses aux questions
 
-1. 
-2. 
+1. **Condition de chevauchement (R2) :** Deux périodes `[arrivee1, depart1[` et `[arrivee2, depart2[` se chevauchent si et seulement si `arrivee1 < depart2 AND arrivee2 < depart1` 
+   (chacune commence strictement avant que l'autre ne se termine). 
+   L'inégalité est stricte (`<` et non `<=`) car le jour de départ n'est pas une nuit occupée : 
+   	si un séjour se termine le jour J et qu'un autre commence le jour J (`arrivee2 == depart1`), alors `J < J` est faux, donc il n'y a pas de chevauchement.
+2. Un client part le matin et le suivant arrive l'apres-midi, donc le bungalow sert les deux le meme jour. Exemple : Rakoto quitte Ylang le 14 janvier et Rasoa arrive le 14 janvier. Si on refusait, on perdrait une nuit a chaque changement de client.
+3. Dans l'exemple C, la fidelite s'applique mais on garde seulement la remise la plus forte (10 % contre 8 %), c'est le non-cumul. Dans l'exemple E, une nuit est en haute saison, donc la fidelite n'existe pas du tout, c'est la non-application.
+4. La taxe compte seulement les 7 premieres nuits : 2 adultes x 2 000 Ar x 7 nuits = 28 000 Ar.
+5. Seule la nuit d'arrivee compte pour la saison. Le 14 juillet est en saison moyenne, donc 13 jours tombe dans le palier 7 a 13 (30 %). Le 15 juillet est en haute saison, les seuils sont doubles, donc 13 jours tombe dans le palier 4 a 13 (70 %).
+6. Avec un DELETE, on perd la trace de l'argent : la somme versee, la penalite et le remboursement. On perd aussi la date d'annulation et l'historique du client.
+7. Sequence : le client 1 verifie (libre), le client 2 verifie (libre), le client 1 insere, le client 2 insere, et on a une double reservation. Avec BEGIN IMMEDIATE, le client 1 prend le verrou d'ecriture des le debut. Le client 2 doit attendre la fin du client 1, puis sa verification voit la reservation et refuse.
+
+Question bonus : non. Le declencheur bloque tout INSERT en double, meme ecrit a la main. Mais sans transaction, l'application recoit une erreur brute au lieu d'un refus clair. BEGIN IMMEDIATE garde la verification, le calcul et l'insertion ensemble.
 
 ## Bogue le plus instructif
 
 Cinq lignes : le symptôme, la cause, la correction.
+
+- Symptome : tous les devis valides donnaient une erreur 500.
+- Cause : `Devis` appelait `Remises::sejoursTermines`, mais la methode etait dans `Clients`.
+- Message : `Call to undefined method Bungalows\Remises::sejoursTermines()`.
+- Correction : l'appel a ete remplace par `Clients::sejoursTermines`.
+- Lecon : les noms de methodes fixes au debut ne doivent plus changer.

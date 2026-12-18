@@ -8,14 +8,22 @@
 
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
-| | |  | |  |  |  |
+|1 |18/12/2026 11h52 |  | ajout repartition dans notes|`3fac7d26`  |  |  |
+|2 |18/12/2026 12h17 | 1 | R1 : refus des dates invalides (vraie date au format AAAA-MM-JJ), seul refus affiché |  `4d2e7bb5`| `curl` : Vanille 2027-02-30 → 2027-03-04 : refus ; 2027-2-5 : refus ; 2027-02-10 → 2027-02-13 : accepté | 30 fevrier ne peut pas entrer dans le input : test fait avec `curl` |
+|3 |18/12/2026 12h35 | 1 | R1 : refus d'une arrivee passee | `545b2db7` | Arrivee le 17 : refus ; le 18 ajourd'hui : accepte | |
+|4 |18/12/2026 12h55 | 1 | R1 : départ strictement après l'arrivée | `1fa4e42e` | Vanille 10 → 10 fév. : refus ; 10 → 11 fév. : accepté | |
+|5 |18/12/2026 13h05 | 1 | Date invalide : un seul refus | `3b974792` | 30 fevrier sans adulte : seul le refus de date | par le return des dates |
+|6 |18/12/2026 13h20 | 1 | R3 : controle de la capacite | `4815e543` | Ylang 2/1 refuse, Vanille 2/4 accepte, Vanille 2/5 refuse | Deux enfants comptent pour une place |
+|7 |18/12/2026 13h40 | 1 | R4 : 30 nuits au plus | `4ed3707c` | 31 nuits refuse, 30 nuits accepte | Le nombre de nuits vient de Dates::ecartJours |
+|8 |18/12/2026 13h55 | 1 | R4 : au moins un adulte | `085410ec` | Vanille 0/1 refuse, Vanille 1/0 accepte | Le refus s'affiche avec la duree et la capacite |
+|9 |18/12/2026 14h10 | 1 | Refus d'un bungalow inexistant | `6cba9cb7` | Bungalow 99 refuse, bungalow 0 refuse | Le refus s'affiche avec les autres erreurs |
+|10 |18/12/2026 14h20 | 1 | Refus duree, adulte et capacite affiches ensemble | | Ylang 31 nuits avec 0 adulte et 6 enfants : trois refus | Deja fait car toutes les erreurs vont dans la meme liste |
 
 ## Relectures croisées
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | `b73c0d8` | La requête compte deux fois les fermetures qui touchent une réservation | `7d8e3f4` |
-| 2 | `3b5a8f1` | Le pourcentage de fidélité est écrit en dur à deux endroits | `f6e07c3` |
+|  |  |  | |
 
 ## Étiquettes de fin de niveau posées par moi
 
