@@ -188,9 +188,9 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] R4 : 30 nuits au plus
 - [x] R4 : au moins un adulte
 - [x] Bungalow inexistant refusé
-- [ ] Refus durée / adulte / capacité affichés ensemble
-- [ ] Jeux d'essai de validation du niveau 1 passés
-- [ ] Commits poussés et notés dans le journal
+- [x] Refus durée / adulte / capacité affichés ensemble
+- [x] Jeux d'essai de validation du niveau 1 passés
+- [x] Commits poussés et notés dans le journal
 
 **Niveau 2**
 - [ ] R5 : `coefficientSaison` (150 / 120 / 100, bornes incluses)

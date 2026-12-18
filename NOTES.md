@@ -18,6 +18,7 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Cas limites repérés (au moins 5)
 
+<<<<<<< HEAD
 | N° | Exigence | Cas limite                                       | Décision prise                              | Comment vérifié                                                         |
 | --- | -------- | ------------------------------------------------ | -------------------------------------------- | ------------------------------------------------------------------------- |
 | 1   | R1       | Arrivée le 30 février 2027(impossible a ecire) | Message: Refus « date invalide »           | Vanille 2027-02-30 → 2027-03-04 dans http://localhost:8000/devis en post |
@@ -28,6 +29,19 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 | 6   | R4       | Sejour de 30 nuits pile                          | Accepte, le refus commence a 31 nuits        | curl : Baobab 30 nuits accepte, 31 nuits refuse                           |
 | 7   | R4       | Seulement des enfants, sans adulte               | Refus meme si la capacite suffit             | curl : Vanille 0/1 refuse                                                 |
 | 8   | 2.4      | Numero de bungalow inexistant (99)               | Refus, et la capacite n'est pas controlee    | curl : bungalow 99 refuse                                                 |
+=======
+| N° | Exigence | Cas limite | Décision prise | Comment vérifié |
+|---|---|---|---|---|
+| 1 | R1 | Arrivée le 30 février 2027(impossible a ecire) | Message: Refus « date invalide » | Vanille 2027-02-30 → 2027-03-04 dans http://localhost:8000/devis en post |
+| 2 | R1 | Arrive a temps le jour farany | Accepte mais refus si arrivee < jour | curl : le 17 refus, le 18 accepté |
+| 3 | R1 | Départ le jour de l'arrivée (0 nuit) | Refus refus si depart <= arrivee | curl : 10 → 10 refus, 10 → 11 accepté |
+| 4 | R1 | Date invalide avec d'autres erreurs | Seul le refus de date s'affiche | curl : 30 fevrier avec 0 adulte |
+| 5 | R3 | Nombre d'enfants impair | Un enfant seul compte pour une place entiere | curl : Ylang 2/1 refuse et Vanille 2/5 refuse |
+| 6 | R4 | Sejour de 30 nuits pile | Accepte, le refus commence a 31 nuits | curl : Baobab 30 nuits accepte, 31 nuits refuse |
+| 7 | R4 | Seulement des enfants, sans adulte | Refus meme si la capacite suffit | curl : Vanille 0/1 refuse |
+| 8 | 2.4 | Numero de bungalow inexistant (99) | Refus, et la capacite n'est pas controlee | curl : bungalow 99 refuse |
+| 9 | 2.4 | Duree, adulte et capacite fausses en meme temps | Les trois refus s'affichent ensemble | curl : Ylang 31 nuits, 0 adulte, 6 enfants |
+>>>>>>> eed60fc2e3793e0ecdc38160b2ecc5ee1c481745
 
 ## Table de décision de l'annulation
 
