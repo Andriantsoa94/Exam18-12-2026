@@ -20,7 +20,7 @@ final class Tarif
 
     public static function estHauteSaison(string $nuit): bool
     {
-        return false;
+        return self::coefficientSaison($nuit) === 150;
     }
 
     public static function prixNuit(int $prixBase, string $nuit): int
