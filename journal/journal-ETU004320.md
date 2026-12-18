@@ -30,6 +30,7 @@
 |20 |18/12/2026 15h19 | 3 | annuler : UPDATE du statut, de la penalite, du remboursement et de la date | `8d499ce9` | Rakoto annule le 3 janvier : ANNULEE, penalite 136 800, rembourse 200, ligne gardee | Teste sur une base en memoire avec seed.sql |
 |21 |18/12/2026 15h19 | 3 | Refus d'annulation d'une reservation inconnue | | Reservation 999 refusee, aucune ligne modifiee | Deja fait dans annuler, verifie avec curl |
 |22 |18/12/2026 15h30 | 3 | Refus d'annulation d'une reservation deja annulee | `a43c0472` | Rakoto annule le 3 janvier puis le 5 janvier : le 2e est refuse | La penalite du 3 janvier reste enregistree |
+|23 |18/12/2026 15h42 | 3 | Refus d'annulation le jour du depart ou apres | | Rakoto (depart 14 janvier) : annule le 13 accepte, le 14 et le 20 refuses | Le jour du depart compte comme sejour termine |
 
 ## Relectures croisées
 
