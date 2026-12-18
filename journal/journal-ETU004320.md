@@ -16,6 +16,7 @@
 |6 |18/12/2026 13h20 | 1 | R3 : controle de la capacite | `4815e543` | Ylang 2/1 refuse, Vanille 2/4 accepte, Vanille 2/5 refuse | Deux enfants comptent pour une place |
 |7 |18/12/2026 13h40 | 1 | R4 : 30 nuits au plus | `4ed3707c` | 31 nuits refuse, 30 nuits accepte | Le nombre de nuits vient de Dates::ecartJours |
 |8 |18/12/2026 13h55 | 1 | R4 : au moins un adulte | `085410ec` | Vanille 0/1 refuse, Vanille 1/0 accepte | Le refus s'affiche avec la duree et la capacite |
+|9 |18/12/2026 14h10 | 1 | Refus d'un bungalow inexistant | `6cba9cb7` | Bungalow 99 refuse, bungalow 0 refuse | Le refus s'affiche avec les autres erreurs |
 
 ## Relectures croisées
 
