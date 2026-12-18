@@ -31,6 +31,7 @@
 |21 |18/12/2026 15h19 | 3 | Refus d'annulation d'une reservation inconnue | | Reservation 999 refusee, aucune ligne modifiee | Deja fait dans annuler, verifie avec curl |
 |22 |18/12/2026 15h30 | 3 | Refus d'annulation d'une reservation deja annulee | `a43c0472` | Rakoto annule le 3 janvier puis le 5 janvier : le 2e est refuse | La penalite du 3 janvier reste enregistree |
 |23 |18/12/2026 15h42 | 3 | Refus d'annulation le jour du depart ou apres | `aebd8df4`| Rakoto (depart 14 janvier) : annule le 13 accepte, le 14 et le 20 refuses | Le jour du depart compte comme sejour termine |
+|24 |18/12/2026 15h47 | 3 | Essais Rakoto et haute saison | | 7 essais sur 7 passes | La reservation de Vanille en aout est creee avec Reservations::reserver |
 
 ## Relectures croisées
 

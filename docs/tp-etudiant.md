@@ -211,8 +211,8 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] Refus : réservation inconnue
 - [x] Refus : déjà annulée
 - [x] Refus : date d'annulation ≥ départ
-- [ ] Essais Rakoto (27 déc., 3 janv., 5 janv.) passés
-- [ ] Essais haute saison (13 juil., 28 juil., 6 août, 7 août) passés
+- [x] Essais Rakoto (27 déc., 3 janv., 5 janv.) passés
+- [x] Essais haute saison (13 juil., 28 juil., 6 août, 7 août) passés
 - [ ] Commits poussés et notés dans le journal
 
 **Bonus et fin**
