@@ -28,6 +28,7 @@
 |18 |18/12/2026 17h00 | 3 | R14 : seuils doubles si la nuit d'arrivee est en haute saison | `23a28ab8` | Vanille 10 aout : 28 jours 0 %, 13 jours 70 %, 3 jours 100 % | Seule la nuit d'arrivee compte, pas le reste du sejour |
 |19 |18/12/2026 17h15 | 3 | Penalite, remboursement et reste du en entiers | `cb42e5cc` | Rakoto 30 % : penalite 136 800, rembourse 200 ; 70 % : reste du 182 200 | Tous les montants de l'enonce sont retrouves |
 |20 |18/12/2026 17h30 | 3 | annuler : UPDATE du statut, de la penalite, du remboursement et de la date | `8d499ce9` | Rakoto annule le 3 janvier : ANNULEE, penalite 136 800, rembourse 200, ligne gardee | Teste sur une base en memoire avec seed.sql |
+|21 |18/12/2026 17h45 | 3 | Refus d'annulation d'une reservation inconnue | | Reservation 999 refusee, aucune ligne modifiee | Deja fait dans annuler, verifie avec curl |
 
 ## Relectures croisées
 

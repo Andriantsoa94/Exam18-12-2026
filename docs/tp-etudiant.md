@@ -208,7 +208,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] R14 : seuils doublés si la **nuit d'arrivée** est en haute saison
 - [x] Pénalité, remboursement, reste dû (arrondis entiers)
 - [x] `annuler` : `UPDATE` (statut `ANNULEE`, pénalité, remboursement, `annulee_le`), pas de `DELETE`
-- [ ] Refus : réservation inconnue
+- [x] Refus : réservation inconnue
 - [ ] Refus : déjà annulée
 - [ ] Refus : date d'annulation ≥ départ
 - [ ] Essais Rakoto (27 déc., 3 janv., 5 janv.) passés

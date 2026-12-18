@@ -50,6 +50,7 @@ Les routes de `public/index.php` restent courtes : elles appellent seulement ces
 | 15 | R14 | Meme delai de 13 jours, arrivee le 14 ou le 15 juillet | 30 % le 14 juillet, 70 % le 15 juillet car les seuils sont doubles | php : 14 juillet donne 30 %, 15 juillet donne 70 % |
 | 16 | R13 | Penalite superieure a la somme versee | Remboursement 0 et le client doit le reste | php : Rakoto 70 %, penalite 319 200, reste du 182 200 |
 | 17 | 2.4 | Annulation d'une reservation | UPDATE en statut ANNULEE, jamais de DELETE | php : 10 lignes avant et apres l'annulation |
+| 18 | 2.4 | Annuler un numero de reservation qui n'existe pas (999) | Refus "Reservation 999 inconnue", rien n'est modifie | curl sur /annuler/999 |
 
 ## Table de décision de l'annulation
 
