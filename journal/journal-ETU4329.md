@@ -1,7 +1,7 @@
 # Journal de bord individuel
 
 **Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
+**Numéro étudiant :** ETU4329
 **Binôme avec :** RALAMBOHARISON Voa-Hary Andriantsoa (ETU4320)
 
 ## Mode d'emploi
