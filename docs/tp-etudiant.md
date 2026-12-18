@@ -249,7 +249,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] `tests/B-remises.php` écrit (exemples A à H avec les sous-totaux donnés)
 - [x] `Devis` complet : contrôle R7 + R2, lignes du devis, détail nuit par nuit
 - [ ] Exemples A à H vérifiés dans la page (une fois `Tarif` de A poussé)
-- [ ] Commits poussés et notés dans le journal
+- [x] Commits poussés et notés dans le journal
 
 **Niveau 3**
 - [ ] R15 : `reserver` dans `BEGIN IMMEDIATE`
