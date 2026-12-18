@@ -193,7 +193,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] Commits poussés et notés dans le journal
 
 **Niveau 2**
-- [ ] R5 : `coefficientSaison` (150 / 120 / 100, bornes incluses)
+- [x] R5 : `coefficientSaison` (150 / 120 / 100, bornes incluses)
 - [ ] `estHauteSaison`
 - [ ] R6 : `prixNuit` avec week-end (vendredi, samedi) et arrondi entier
 - [ ] Prix vérifiés : 180 000 / 216 000 / 324 000

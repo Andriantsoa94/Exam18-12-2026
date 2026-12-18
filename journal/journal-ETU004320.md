@@ -18,6 +18,7 @@
 |8 |18/12/2026 13h55 | 1 | R4 : au moins un adulte | `085410ec` | Vanille 0/1 refuse, Vanille 1/0 accepte | Le refus s'affiche avec la duree et la capacite |
 |9 |18/12/2026 14h10 | 1 | Refus d'un bungalow inexistant | `6cba9cb7` | Bungalow 99 refuse, bungalow 0 refuse | Le refus s'affiche avec les autres erreurs |
 |10 |18/12/2026 14h20 | 1 | Refus duree, adulte et capacite affiches ensemble | | Ylang 31 nuits avec 0 adulte et 6 enfants : trois refus | Deja fait car toutes les erreurs vont dans la meme liste |
+|11 |18/12/2026 14h45 | 2 | R5 : coefficient de saison (150, 120 ou 100) | | 14 juillet 120, 15 juillet 150, 6 janvier 100 : 16 bornes testees | On compare seulement le mois et le jour (MM-JJ) |
 
 ## Relectures croisées
 
