@@ -184,7 +184,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] R1 : arrivée pas dans le passé (jour même permis)
 - [x] R1 : départ strictement après l'arrivée
 - [x] Date invalide → **seul** ce refus affiché
-- [ ] R3 : capacité `adultes + ceil(enfants / 2)`
+- [x] R3 : capacité `adultes + ceil(enfants / 2)`
 - [ ] R4 : 30 nuits au plus
 - [ ] R4 : au moins un adulte
 - [ ] Bungalow inexistant refusé

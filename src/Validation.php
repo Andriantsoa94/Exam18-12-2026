@@ -22,6 +22,13 @@ final class Validation
         if ($demande['depart'] <= $demande['arrivee']) {
             $erreurs[] = "Depart doit etre apres arriver";
         }
+        if ($bungalow !== null) {
+            $enfants = (int) $demande['enfants'];
+            $places = (int) $demande['adultes'] + ($enfants + $enfants % 2) / 2;
+            if ($places > (int) $bungalow['capacite']) {
+                $erreurs[] = "Capacite depassee : {$places} places pour {$bungalow['capacite']}";
+            }
+        }
 
         return $erreurs;
     }
