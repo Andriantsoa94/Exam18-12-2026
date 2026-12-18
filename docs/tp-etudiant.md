@@ -190,15 +190,15 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 
 ### Étape 0 (ensemble)
 
-- [ ] Dépôt public créé, B ajouté avec droit d'écriture, commit `Projet de départ` poussé
-- [ ] B a cloné le dépôt
-- [ ] Namespaces corrigés en `Bungalows` (`Base.php`, `Dates.php`, `use` de `index.php`)
-- [ ] Fichiers de `src/` créés avec les bouchons du § 0.4
-- [ ] `Catalogue::bungalow` codé
-- [ ] 4 routes écrites dans `public/index.php`
-- [ ] `composer dump-autoload` + page testée : « Calculer » affiche « Demande acceptable »
-- [ ] Commit `Squelette : contrats et bouchons` poussé
-- [ ] Chacun a créé son `journal/journal-ETU<numéro>.md` et son `journal/journal-ia-ETU<numéro>.md`
+- [x] Dépôt public créé, B ajouté avec droit d'écriture, commit `Projet de départ` poussé
+- [x] B a cloné le dépôt
+- [x] Namespaces corrigés en `Bungalows` (`Base.php`, `Dates.php`, `use` de `index.php`)
+- [x] Fichiers de `src/` créés avec les bouchons du § 0.4
+- [x] `Catalogue::bungalow` codé
+- [x] 4 routes écrites dans `public/index.php`
+- [x] `composer dump-autoload` + page testée : « Calculer » affiche « Demande acceptable »
+- [x] Commit `Squelette : contrats et bouchons` poussé
+- [x] Chacun a créé son `journal/journal-ETU<numéro>.md` et son `journal/journal-ia-ETU<numéro>.md`
 
 ### Personne A
 
