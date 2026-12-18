@@ -33,6 +33,16 @@ final class Tarif
 
     public static function sejourMinimal(array $nuits): int
     {
-        return 1;
+        $minimum = 1;
+        foreach ($nuits as $nuit) {
+            $jour = substr($nuit, 5);
+            if ($jour >= '12-24' || $jour <= '01-01') {
+                return 5;
+            }
+            if (self::estHauteSaison($nuit)) {
+                $minimum = 3;
+            }
+        }
+        return $minimum;
     }
 }
