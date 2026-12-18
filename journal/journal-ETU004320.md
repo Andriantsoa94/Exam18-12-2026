@@ -9,6 +9,7 @@
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 |1 |18/12/2026 11h52 |  | ajout repartition dans notes|`3fac7d26`  |  |  |
+|2 |18/12/2026 12h17 | 1 | R1 : refus des dates invalides (vraie date au format AAAA-MM-JJ), seul refus affiché |  | `curl` : Vanille 2027-02-30 → 2027-03-04 : refus ; 2027-2-5 : refus ; 2027-02-10 → 2027-02-13 : accepté | 30 fevrier ne peut pas entrer dans le input : test fait avec `curl` |
 
 ## Relectures croisées
 

@@ -180,7 +180,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 ### Personne A
 
 **Niveau 1**
-- [ ] R1 : vraie date `AAAA-MM-JJ` (30 février refusé, testé avec `curl`)
+- [x] R1 : vraie date `AAAA-MM-JJ` (30 février refusé, testé avec `curl`)
 - [ ] R1 : arrivée pas dans le passé (jour même permis)
 - [ ] R1 : départ strictement après l'arrivée
 - [ ] Date invalide → **seul** ce refus affiché
