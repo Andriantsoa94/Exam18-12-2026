@@ -18,9 +18,9 @@
 |8 |18/12/2026 13h55 | 1 | R4 : au moins un adulte | `085410ec` | Vanille 0/1 refuse, Vanille 1/0 accepte | Le refus s'affiche avec la duree et la capacite |
 |9 |18/12/2026 14h10 | 1 | Refus d'un bungalow inexistant | `6cba9cb7` | Bungalow 99 refuse, bungalow 0 refuse | Le refus s'affiche avec les autres erreurs |
 |10 |18/12/2026 14h20 | 1 | Refus duree, adulte et capacite affiches ensemble | | Ylang 31 nuits avec 0 adulte et 6 enfants : trois refus | Deja fait car toutes les erreurs vont dans la meme liste |
-|11 |18/12/2026 14h45 | 2 | R5 : coefficient de saison (150, 120 ou 100) | | 14 juillet 120, 15 juillet 150, 6 janvier 100 : 16 bornes testees | On compare seulement le mois et le jour (MM-JJ) |
-|12 |18/12/2026 15h00 | 2 | estHauteSaison : vrai si le coefficient vaut 150 | | 15 juillet vrai, 14 juillet faux, 6 janvier faux | Reutilise coefficientSaison |
-|13 |18/12/2026 15h15 | 2 | R6 : prix d'une nuit avec saison et week-end | | Vanille jeudi 4 fevrier 180 000, vendredi 5 fevrier 216 000, vendredi 16 juillet 324 000 | Exemple A : sous-total 612 000 dans la page |
+|11 |18/12/2026 14h45 | 2 | R5 : coefficient de saison (150, 120 ou 100) | `cc058465`| 14 juillet 120, 15 juillet 150, 6 janvier 100 : 16 bornes testees | On compare seulement le mois et le jour (MM-JJ) |
+|12 |18/12/2026 15h00 | 2 | estHauteSaison : vrai si le coefficient vaut 150 | `51c377fd`| 15 juillet vrai, 14 juillet faux, 6 janvier faux | Reutilise coefficientSaison |
+|13 |18/12/2026 15h15 | 2 | R6 : prix d'une nuit avec saison et week-end | `482e1c4a`| Vanille jeudi 4 fevrier 180 000, vendredi 5 fevrier 216 000, vendredi 16 juillet 324 000 | Exemple A : sous-total 612 000 dans la page |
 |14 |18/12/2026 15h45 | 2 | R7 : sejour minimal de 5, 3 ou 1 nuit | `e7702ccd`| 24 -> 27 decembre refuse, 14 -> 16 juillet refuse, 20 -> 23 decembre accepte | Une nuit de Noel donne 5 nuits tout de suite |
 
 ## Relectures croisées
