@@ -1,0 +1,41 @@
+{% set menu = [['/', 'Accueil']] %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ titre|default('Accueil') }} - Examen</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/styles.css">
+    {% block head %}{% endblock %}
+</head>
+<body class="bg-body-tertiary d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-md bg-white border-bottom">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" href="/">Examen</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    {% for item in menu %}
+                        <li class="nav-item">
+                            <a class="nav-link{{ item[0] == chemin ? ' active fw-semibold' }}" href="{{ item[0] }}">{{ item[1] }}</a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main class="container py-4 flex-grow-1">
+        {% set succes = flash('succes') %}
+        {% set erreur = flash('erreur') %}
+        {% if succes %}<div class="alert alert-success">{{ succes }}</div>{% endif %}
+        {% if erreur %}<div class="alert alert-danger">{{ erreur }}</div>{% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="border-top bg-white py-3 text-center small text-body-secondary">Examen 18-12-2026</footer>
+    <script src="/js/bootstrap.bundle.min.js" nonce="{{ nonce }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

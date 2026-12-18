@@ -1,0 +1,17 @@
+{% extends 'base.twig' %}
+{% block content %}
+    <h1 class="h3 mb-3">Accueil</h1>
+    {% if not db_ok %}
+        <div class="alert alert-warning">Base de données inaccessible : vérifiez <code>app/config/config.php</code> puis importez <code>database/schema.sql</code>.</div>
+    {% endif %}
+    <table class="table table-striped bg-white">
+        <thead><tr><th>#</th><th>Nom</th></tr></thead>
+        <tbody>
+        {% for l in lignes %}
+            <tr><td>{{ l.id }}</td><td>{{ l.nom }}</td></tr>
+        {% else %}
+            <tr><td colspan="2" class="text-center text-body-secondary">Aucune donnée</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,32 @@
+<?php
+
+namespace app\utils;
+
+use Flight;
+use Twig\Environment;
+use Twig\Loader\FilesystemLoader;
+use Twig\TwigFunction;
+
+class TwigView
+{
+    private Environment $twig;
+
+    public function __construct(string $dossier)
+    {
+        $this->twig = new Environment(new FilesystemLoader($dossier));
+        $this->twig->addFunction(new TwigFunction('flash', [Flash::class, 'prendre']));
+    }
+
+    public function render(string $vue, ?array $donnees = null): void
+    {
+        echo $this->fetch($vue, $donnees);
+    }
+
+    public function fetch(string $vue, ?array $donnees = null): string
+    {
+        return $this->twig->render($vue . '.twig', ($donnees ?? []) + [
+            'chemin' => parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH),
+            'nonce'  => (string) Flight::get('csp_nonce'),
+        ]);
+    }
+}
