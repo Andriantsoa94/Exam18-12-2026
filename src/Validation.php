@@ -19,6 +19,9 @@ final class Validation
         if ($demande['arrivee'] < $jour) {
             $erreurs[] = "Arriver {$demande['arrivee']} dans le passe mais doit etre plus recent";
         }
+        if ($demande['depart'] <= $demande['arrivee']) {
+            $erreurs[] = "Depart doit etre apres arriver";
+        }
 
         return $erreurs;
     }
