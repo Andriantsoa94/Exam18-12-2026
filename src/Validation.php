@@ -29,6 +29,9 @@ final class Validation
         if ((int) $demande['adultes'] < 1) {
             $erreurs[] = "Il faut au moins un adulte";
         }
+        if ((int) $demande['enfants'] < 0) {
+            $erreurs[] = "Le nombre d'enfants ne peut pas etre negatif";
+        }
         if ($bungalow === null) {
             $erreurs[] = "Bungalow inexistant";
         } else {

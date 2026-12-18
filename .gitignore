@@ -2,3 +2,6 @@ vendor/
 data/*.sqlite
 composer.lock
 /.idea/
+
+data/bungalows.sqlite-shm
+data/bungalows.sqlite-wal

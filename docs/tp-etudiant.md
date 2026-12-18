@@ -193,14 +193,14 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] Commits poussés et notés dans le journal
 
 **Niveau 2**
-- [ ] R5 : `coefficientSaison` (150 / 120 / 100, bornes incluses)
-- [ ] `estHauteSaison`
-- [ ] R6 : `prixNuit` avec week-end (vendredi, samedi) et arrondi entier
-- [ ] Prix vérifiés : 180 000 / 216 000 / 324 000
-- [ ] R7 : `sejourMinimal` (5 / 3 / 1)
-- [ ] Séjour minimal vérifié : 24 → 27 déc. refus, 14 → 16 juil. refus, 20 → 23 déc. accepté
-- [ ] `tests/A-tarif.php` écrit
-- [ ] Commits poussés et notés dans le journal
+- [x] R5 : `coefficientSaison` (150 / 120 / 100, bornes incluses)
+- [x] `estHauteSaison`
+- [x] R6 : `prixNuit` avec week-end (vendredi, samedi) et arrondi entier
+- [x] Prix vérifiés : 180 000 / 216 000 / 324 000
+- [x] R7 : `sejourMinimal` (5 / 3 / 1)
+- [x] Séjour minimal vérifié : 24 → 27 déc. refus, 14 → 16 juil. refus, 20 → 23 déc. accepté
+- [x] `tests/A-tarif.php` écrit
+- [x] Commits poussés et notés dans le journal
 
 **Niveau 3**
 - [ ] Table de décision de l'annulation écrite dans `NOTES.md` (avant de coder)
@@ -249,7 +249,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] `tests/B-remises.php` écrit (exemples A à H avec les sous-totaux donnés)
 - [x] `Devis` complet : contrôle R7 + R2, lignes du devis, détail nuit par nuit
 - [ ] Exemples A à H vérifiés dans la page (une fois `Tarif` de A poussé)
-- [ ] Commits poussés et notés dans le journal
+- [x] Commits poussés et notés dans le journal
 
 **Niveau 3**
 - [ ] R15 : `reserver` dans `BEGIN IMMEDIATE`
@@ -272,7 +272,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 
 ### Étiquettes et livraison (les deux)
 
-- [ ] Niveau 1 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-1` poussée
+- [x] Niveau 1 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-1` poussée
 - [ ] Niveau 2 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-2` poussée
 - [ ] Niveau 3 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-3` poussée
 - [ ] Relecture croisée de chaque niveau notée dans les journaux

@@ -29,14 +29,14 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 | ------ | --------- | ------------------------- | -------------------- |
-| 1      |           |                           |                      |
-| 2      |           |                           |                      |
+| 1      | `6cba9cb` | `Validation.php` propre et conforme R1/R3/R4/§2.4. Remarque : un `$enfants < 0` (via `curl`) fausserait le calcul de capacité (`3 + (-2)/2 = 2`). | `af68613` |
+| 2      | `e7702cc` | `Tarif.php` propre et conforme R5/R6/R7 : bornes incluses exactes, week-end vendredi/samedi (`N` 5/6), calcul entier via `intdiv(..., 10000)`, priorité 5 > 3 > 1. RAS. | — |
 | 3      |           |                           |                      |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 | ------ | -------------- | ---- |
-| 1      | `niveau-1`   |      |
+| 1      | `niveau-1`   | `2a56d6f` |
 | 2      | `niveau-2`   |      |
 | 3      | `niveau-3`   |      |

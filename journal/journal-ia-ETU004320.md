@@ -8,7 +8,9 @@
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |  |
+| 1 | 14h45 | Claude Code (Claude Opus 5.5) | Ecrire coefficientSaison (R5) avec la haute saison qui passe d'une annee a l'autre | Gardee | Aucune | 16 dates aux bornes testees avec php, toutes correctes | |
+| 2 | 15h15 | Claude Code (Claude Opus 5.5) | Ecrire prixNuit (R6) avec le week-end et l'arrondi entier avec intdiv | Gardee | Aucune | Prix de l'enonce (180 000, 216 000, 324 000) et exemple A (612 000) | |
+| 3 | 16h00 | Claude Code (Claude Opus 5.5) | Generer le fichier de tests tests/A-tarif.php pour R5, R6 et R7 | Modifiee | Le test du 20 -> 23 decembre attendait 1, corrige a 3 car ces nuits sont en haute saison | php tests/A-tarif.php : 26/26 tests reussis | |
 
 ## Bilan personnel
 
