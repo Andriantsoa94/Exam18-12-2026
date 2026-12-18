@@ -4,7 +4,7 @@ declare(strict_types=1);
 // Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
 require __DIR__ . '/../vendor/autoload.php';
 
-use Bungalows\Base;
+use be\src\Base;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 

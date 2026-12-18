@@ -3,6 +3,192 @@ title: "TP Flight PHP : Bungalows de Nosy Be"
 subtitle: "Projet de départ à modifier, en binôme"
 ---
 
+# 0. RÈGLES DU BINÔME ET RÉPARTITION A / B (à lire en premier)
+
+> **Objectif : que A et B avancent en parallèle sans jamais s'attendre.**
+> Le principe : on fige d'abord les **contrats** (noms de classes, signatures, formats de retour), puis **chacun ne modifie que ses propres fichiers**. Tant que le code de l'autre n'est pas prêt, on travaille contre un **bouchon** (*stub*) qui renvoie une valeur neutre.
+
+## 0.1 Les 10 règles
+
+1. **Étape 0 obligatoire (30 min, ensemble, une seule fois)** : on crée le squelette (§ 0.3). Après cette étape, plus aucune discussion n'est nécessaire pour coder.
+2. **Propriété des fichiers** : chaque fichier a **un seul propriétaire** (§ 0.2). On ne modifie **jamais** un fichier de l'autre. Si on trouve un bogue chez l'autre : on lui écrit (message, ou ligne `TODO(A)` / `TODO(B)` dans **son propre** fichier), on ne corrige pas à sa place.
+3. **Les contrats sont gelés** : les signatures du § 0.4 ne changent pas. Si un changement est vraiment indispensable, on **ajoute** une nouvelle méthode, on ne modifie pas l'ancienne.
+4. **`public/index.php` est écrit entièrement à l'étape 0** (les 4 routes). Ensuite **personne n'y touche** : toute la logique est dans `src/`.
+5. **Bouchons** : tant qu'une méthode de l'autre n'est pas codée, son bouchon renvoie une valeur neutre (voir § 0.4). Le site **démarre toujours**, même à moitié fait. On ne pousse **jamais** un code qui casse la page d'accueil.
+6. **Git** : on travaille tous les deux sur `main`. Avant chaque `git push` : `git pull --rebase`. Comme les fichiers sont séparés, il n'y a pas de conflit. **Un commit = une tâche**, message court en français, poussé tout de suite.
+7. **Journal** : chacun tient **son** `journal/journal-ETU<numéro>.md` et **son** `journal/journal-ia-ETU<numéro>.md`. On n'écrit jamais dans le journal de l'autre.
+8. **Tests autonomes** : chacun vérifie ses règles **avec ses propres jeux d'essai** (§ 0.5), soit dans la page, soit avec un petit script `tests/test-<sa-classe>.php` (fichiers de tests aussi séparés : `tests/A-*.php`, `tests/B-*.php`).
+9. **Relecture croisée sans blocage** : quand l'autre pousse une tâche, on relit son commit **quand on a un moment** et on note la relecture (hash relu + remarque) dans son journal. On **n'attend pas** la relecture pour continuer.
+10. **Étiquettes de niveau** : `niveau-N` est posée par **celui qui finit le niveau en dernier**, sur son dernier commit du niveau, puis `git push --tags`. Celui qui a fini avant passe **directement** au niveau suivant (ses fichiers sont indépendants).
+
+## 0.2 Qui possède quoi
+
+| Fichier | Propriétaire | Règles |
+|---|---|---|
+| `public/index.php` | **commun, figé après l'étape 0** | les 4 routes |
+| `src/Catalogue.php` | **commun, figé après l'étape 0** | lecture d'un bungalow |
+| `src/Validation.php` | **A** | R1, R3, R4, bungalow inexistant |
+| `src/Tarif.php` | **A** | R5, R6, R7 |
+| `src/Annulation.php` | **A** | R13, R14, refus d'annulation |
+| `bonus-declencheur.sql` | **A** | Bonus B |
+| `src/Disponibilite.php` | **B** | R2 (+ Bonus A : prochaine arrivée libre) |
+| `src/Clients.php` | **B** | R9 (comptage des séjours terminés) |
+| `src/Remises.php` | **B** | R8, R9 (applicabilité), R10, R11, R12 |
+| `src/Devis.php` | **B** | enchaînement du devis (§ 2.4) |
+| `src/Reservations.php` | **B** | R15, enregistrement |
+| `concurrence.php` | **B** | preuve de concurrence |
+| `tests/A-*.php` / `tests/B-*.php` | A / B | tests personnels |
+| `journal/*-ETU<numéro A>.md` | A | |
+| `journal/*-ETU<numéro B>.md` | B | |
+
+**`NOTES.md`** (seul fichier partagé) : chacun écrit **uniquement ses sections**, par petits commits, après `git pull --rebase`.
+
+| Section de `NOTES.md` | Rédigée par |
+|---|---|
+| Binôme, répartition (recopier le tableau § 0.6), architecture | A |
+| Cas limites n° 1 à 3 (R1, R3, R4, R5 à R7, R13, R14) | A |
+| Cas limites n° 4 à 6 (R2, R8 à R12, R15) | B |
+| Table de décision de l'annulation | A |
+| Questions 5, 6, question bonus | A |
+| Questions 1, 2, 3, 4, 7 | B |
+| Bogue le plus instructif | chacun le sien (deux paragraphes) |
+| Captures d'écran : un refus, une annulation | A |
+| Captures d'écran : un devis, une réservation | B |
+
+## 0.3 Étape 0 : le squelette (ensemble, 30 min)
+
+1. A crée le dépôt public, ajoute B, pousse le projet de départ (commit `Projet de départ`). B clone.
+2. Ensemble, sur **un seul poste**, on crée tous les fichiers de `src/` du § 0.2 avec les **bouchons** du § 0.4, et on écrit les 4 routes de `public/index.php` (§ 0.4, fin). Commit `Squelette : contrats et bouchons`, push.
+3. Vérification : `composer dump-autoload`, `php -S localhost:8000 -t public`, le formulaire « Calculer » affiche « Demande acceptable » (tous les bouchons disent oui). **À partir d'ici, chacun part de son côté.**
+
+## 0.4 Contrats (signatures gelées) et bouchons
+
+Espace de noms : `Bungalows`. Dates : chaînes `AAAA-MM-JJ`. Montants : `int`. **La date du jour est toujours un paramètre `$jour`.**
+
+**Commun – `Catalogue`** (codé entièrement à l'étape 0) :
+```php
+final class Catalogue {
+    /** Le bungalow (id, nom, capacite, prix_base) ou null s'il n'existe pas. */
+    public static function bungalow(PDO $db, int $id): ?array {
+        $st = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
+        $st->execute([$id]);
+        return $st->fetch() ?: null;
+    }
+}
+```
+
+**A – `Validation`**
+```php
+/** Liste des refus (textes clairs). Date invalide => SEUL ce refus. Liste vide = demande valide. */
+public static function verifier(?array $bungalow, array $demande, string $jour): array
+// bouchon : return [];
+```
+
+**A – `Tarif`**
+```php
+public static function coefficientSaison(string $nuit): int      // 100, 120 ou 150     — bouchon : return 100;
+public static function estHauteSaison(string $nuit): bool        // coefficient == 150  — bouchon : return false;
+public static function prixNuit(int $prixBase, string $nuit): int // R5 × R6, arrondi   — bouchon : return $prixBase;
+public static function sejourMinimal(array $nuits): int          // 5, 3 ou 1           — bouchon : return 1;
+```
+
+**A – `Annulation`**
+```php
+/** Pénalité en % (0, 30, 70, 100) selon R13/R14. Fonction pure, sans base. */
+public static function pourcentagePenalite(string $arrivee, string $jour): int   // bouchon : return 0;
+/** Annule (UPDATE statut, penalite, remboursement, annulee_le) ou refuse. */
+public static function annuler(PDO $db, int $id, string $jour): array
+// retour : ['type' => 'ok'|'erreur', 'texte' => '...']   — bouchon : ['type'=>'erreur','texte'=>'Annulation pas encore disponible']
+```
+
+**B – `Disponibilite`**
+```php
+/** Vrai si aucune réservation CONFIRMEE ni fermeture ne partage une nuit. UNE requête SQL, paramètres liés. */
+public static function estLibre(PDO $db, int $idBungalow, string $arrivee, string $depart, ?int $ignorerId = null): bool
+// bouchon : return true;
+/** Bonus A : première arrivée libre pour $nbNuits à partir de $debut, ou null sur un an. */
+public static function prochaineArrivee(PDO $db, int $idBungalow, int $nbNuits, string $debut): ?string
+```
+
+**B – `Clients`**
+```php
+/** Nombre de réservations CONFIRMEE avec depart <= $jour, courriel comparé en trim + minuscules. */
+public static function sejoursTermines(PDO $db, string $email, string $jour): int   // bouchon : return 0;
+```
+
+**B – `Remises`** (fonctions pures : testables avec les sous-totaux du tableau du niveau 2, **sans attendre `Tarif`**)
+```php
+/** ['type' => 'aucune'|'longue durée'|'fidélité', 'pourcentage' => int, 'montant' => int] (R8, R9, R10) */
+public static function remise(int $sousTotal, int $nbNuits, int $nbSejoursTermines, bool $auMoinsUneNuitHaute): array
+public static function taxe(int $adultes, int $nbNuits): int                         // R11
+public static function acompte(int $net, string $arrivee, string $jour): int         // R12
+```
+
+**B – `Devis`** (le chef d'orchestre ; il appelle les méthodes de A, bouchons compris)
+```php
+/** Format attendu par la vue : ['erreurs'=>[], 'lignes'=>[[libellé, valeur]], 'detail'=>[[nuit, prix]],
+ *  'reservable'=>bool, 'montants'=>['net'=>int,'taxe'=>int,'acompte'=>int]]  ('montants' sert à Reservations) */
+public static function etablir(PDO $db, array $demande, string $jour): array
+```
+Enchaînement (écrit dès l'étape 0, il ne bougera plus) :
+`Catalogue::bungalow` → `Validation::verifier` → si erreurs : stop → `Tarif::sejourMinimal` + `Disponibilite::estLibre` (les deux refus ensemble) → si erreurs : stop → `Tarif::prixNuit` pour chaque nuit → sous-total → `Clients::sejoursTermines` → `Remises::remise` → net → `Remises::taxe` → total → `Remises::acompte`.
+
+**B – `Reservations`**
+```php
+/** BEGIN IMMEDIATE ; Devis::etablir ; INSERT si reservable ; COMMIT / ROLLBACK dans tous les cas (try/finally).
+ *  retour : ['message' => ['type'=>..., 'texte'=>...], 'resultat' => <résultat de Devis::etablir>] */
+public static function reserver(PDO $db, array $demande, string $jour): array
+// bouchon : ['message'=>['type'=>'erreur','texte'=>'Réservation pas encore disponible'], 'resultat'=>null]
+```
+
+**Routes de `public/index.php`** (écrites à l'étape 0, plus jamais modifiées) :
+```php
+use Bungalows\{Annulation, Devis, Reservations};
+
+Flight::route('POST /devis', function () {
+    $d = demande();
+    page(['saisie' => $d, 'resultat' => Devis::etablir(Base::ouvrir(), $d, jourDuFormulaire())]);
+});
+Flight::route('POST /reserver', function () {
+    $d = demande();
+    page(['saisie' => $d] + Reservations::reserver(Base::ouvrir(), $d, jourDuFormulaire()));
+});
+Flight::route('POST /annuler/@id', function (string $id) {
+    page(['message' => Annulation::annuler(Base::ouvrir(), (int) $id, jourDuFormulaire())]);
+});
+```
+
+## 0.5 Comment chacun teste sans l'autre
+
+| Personne | Ce qu'elle teste | Sans attendre parce que… |
+|---|---|---|
+| A | Jeux d'essai du niveau 1 sur la capacité, l'adulte, les dates, les 30 nuits | `Disponibilite` (bouchon) dit toujours « libre » |
+| A | Prix d'une nuit (180 000 / 216 000 / 324 000), séjour minimal (24 → 27 déc., 14 → 16 juil., 20 → 23 déc.) | `Tarif` est pur : `tests/A-tarif.php` |
+| A | Annulations Rakoto (27 déc., 3 janv., 5 janv. : versé 137 000, net 456 000) | la réservation est **déjà dans `seed.sql`** |
+| A | Annulations haute saison (Vanille 10 → 15 août 2027) | insérer la ligne à la main : `INSERT INTO reservation (id_bungalow, nom_client, email, arrivee, depart, adultes, enfants, net, taxe, verse, cree_le) VALUES (2,'Test','test@exemple.mg','2027-08-10','2027-08-15',2,0,1458000,20000,438000,'2026-12-18');` |
+| B | Jeux d'essai d'occupation du niveau 1 (Rasoa, fermeture Vanille…) | `Validation` (bouchon) dit toujours « valide » |
+| B | Remise, taxe, acompte des exemples A à H | `Remises` prend le **sous-total donné dans le tableau** : `tests/B-remises.php` |
+| B | Exemple E (pas de fidélité en haute saison) | passer `$auMoinsUneNuitHaute = true` directement à `Remises::remise` |
+| B | Réservation, double réservation, `concurrence.php` | `Devis` tourne avec les bouchons ; les montants exacts arrivent quand A pousse `Tarif` |
+
+Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'essai du niveau dans la page (pas seulement les siens) et le note dans son journal.
+
+## 0.6 Répartition par niveau
+
+| Niveau | Personne A | Personne B |
+|---|---|---|
+| 0 | Étape 0 ensemble (squelette, contrats, bouchons, routes) | Étape 0 ensemble |
+| 1 | `Validation` : R1, R3, R4, bungalow inexistant, ordre des refus (§ 2.4) | `Disponibilite::estLibre` (R2, requête SQL unique, `$ignorerId`), `Devis` niveau 1, questions 1 et 2 |
+| 2 | `Tarif` : R5, R6, R7 | `Clients` + `Remises` : R8 à R12 ; `Devis` complet (affichage du devis et du détail), questions 3 et 4 |
+| 3 | `Annulation` : R13, R14, refus d'annulation ; table de décision ; questions 5 et 6 | `Reservations` : R15 (`BEGIN IMMEDIATE`, `try/finally`) ; `concurrence.php` ; question 7 |
+| Bonus | Bonus B (`bonus-declencheur.sql`) + question bonus | Bonus A (`Disponibilite::prochaineArrivee`) |
+| Fin | Ses sections de `NOTES.md`, ses captures, ses journaux | Ses sections de `NOTES.md`, ses captures, ses journaux |
+
+**Seul point d'attente réel** : l'affichage de la prochaine arrivée libre (Bonus A) dans la page demanderait de modifier la vue ; si vous le faites, B en est le seul propriétaire (`app/views/accueil.php`), après accord.
+
+---
+
+
 # 1. Présentation
 
 Vous recevez un **projet de départ** : le simulateur de réservation d'un petit hôtel de bungalows à Nosy Be, réalisé avec **Flight PHP** et **SQLite**. Il démarre et affiche une page : la liste des bungalows, un formulaire de demande de séjour et la liste des réservations existantes. En revanche, **le formulaire ne fait encore rien**.
