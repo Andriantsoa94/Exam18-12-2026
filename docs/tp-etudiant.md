@@ -186,6 +186,123 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 
 **Seul point d'attente réel** : l'affichage de la prochaine arrivée libre (Bonus A) dans la page demanderait de modifier la vue ; si vous le faites, B en est le seul propriétaire (`../app/views/accueil.php`), après accord.
 
+## 0.7 Liste de contrôle (cocher `[x]` au fur et à mesure)
+
+### Étape 0 (ensemble)
+
+- [ ] Dépôt public créé, B ajouté avec droit d'écriture, commit `Projet de départ` poussé
+- [ ] B a cloné le dépôt
+- [ ] Namespaces corrigés en `Bungalows` (`Base.php`, `Dates.php`, `use` de `index.php`)
+- [ ] Fichiers de `src/` créés avec les bouchons du § 0.4
+- [ ] `Catalogue::bungalow` codé
+- [ ] 4 routes écrites dans `public/index.php`
+- [ ] `composer dump-autoload` + page testée : « Calculer » affiche « Demande acceptable »
+- [ ] Commit `Squelette : contrats et bouchons` poussé
+- [ ] Chacun a créé son `journal/journal-ETU<numéro>.md` et son `journal/journal-ia-ETU<numéro>.md`
+
+### Personne A
+
+**Niveau 1**
+- [ ] R1 : vraie date `AAAA-MM-JJ` (30 février refusé, testé avec `curl`)
+- [ ] R1 : arrivée pas dans le passé (jour même permis)
+- [ ] R1 : départ strictement après l'arrivée
+- [ ] Date invalide → **seul** ce refus affiché
+- [ ] R3 : capacité `adultes + ceil(enfants / 2)`
+- [ ] R4 : 30 nuits au plus
+- [ ] R4 : au moins un adulte
+- [ ] Bungalow inexistant refusé
+- [ ] Refus durée / adulte / capacité affichés ensemble
+- [ ] Jeux d'essai de validation du niveau 1 passés
+- [ ] Commits poussés et notés dans le journal
+
+**Niveau 2**
+- [ ] R5 : `coefficientSaison` (150 / 120 / 100, bornes incluses)
+- [ ] `estHauteSaison`
+- [ ] R6 : `prixNuit` avec week-end (vendredi, samedi) et arrondi entier
+- [ ] Prix vérifiés : 180 000 / 216 000 / 324 000
+- [ ] R7 : `sejourMinimal` (5 / 3 / 1)
+- [ ] Séjour minimal vérifié : 24 → 27 déc. refus, 14 → 16 juil. refus, 20 → 23 déc. accepté
+- [ ] `tests/A-tarif.php` écrit
+- [ ] Commits poussés et notés dans le journal
+
+**Niveau 3**
+- [ ] Table de décision de l'annulation écrite dans `NOTES.md` (avant de coder)
+- [ ] R13 : `pourcentagePenalite` (0 / 30 / 70 / 100)
+- [ ] R14 : seuils doublés si la **nuit d'arrivée** est en haute saison
+- [ ] Pénalité, remboursement, reste dû (arrondis entiers)
+- [ ] `annuler` : `UPDATE` (statut `ANNULEE`, pénalité, remboursement, `annulee_le`), pas de `DELETE`
+- [ ] Refus : réservation inconnue
+- [ ] Refus : déjà annulée
+- [ ] Refus : date d'annulation ≥ départ
+- [ ] Essais Rakoto (27 déc., 3 janv., 5 janv.) passés
+- [ ] Essais haute saison (13 juil., 28 juil., 6 août, 7 août) passés
+- [ ] Commits poussés et notés dans le journal
+
+**Bonus et fin**
+- [ ] Bonus B : `bonus-declencheur.sql` (`CHEVAUCHEMENT`) + démonstration avec deux `INSERT`
+- [ ] Question bonus
+- [ ] `NOTES.md` : binôme, répartition, architecture
+- [ ] `NOTES.md` : cas limites n° 1 à 3
+- [ ] `NOTES.md` : questions 5 et 6
+- [ ] `NOTES.md` : mon bogue le plus instructif
+- [ ] Captures : un refus, une annulation
+- [ ] Journal de bord complet (hash, relectures, étiquettes)
+- [ ] Journal IA complet (déclaration, bilan)
+
+### Personne B
+
+**Niveau 1**
+- [ ] Question 1 (condition de chevauchement) résolue sur papier
+- [ ] R2 : `estLibre` avec **une** requête SQL et paramètres liés
+- [ ] Seules les réservations `CONFIRMEE` comptent
+- [ ] Les fermetures bloquent (mêmes bornes)
+- [ ] Paramètre `$ignorerId` géré
+- [ ] Arrivée le jour d'un départ acceptée
+- [ ] `Devis` niveau 1 : refus ou « demande acceptable »
+- [ ] Jeux d'essai d'occupation du niveau 1 passés (Rasoa, fermeture Vanille…)
+- [ ] Commits poussés et notés dans le journal
+
+**Niveau 2**
+- [ ] R9 : `Clients::sejoursTermines` (courriel trim + minuscules, `depart <= jour`, `CONFIRMEE`)
+- [ ] R8 : remise longue durée 10 % / 15 %
+- [ ] R9 : remise fidélité 5 % / 8 %, non applicable en haute saison
+- [ ] R10 : la plus forte, égalité → longue durée, arrondi entier
+- [ ] R11 : taxe 2 000 Ar × adulte × min(nuits, 7)
+- [ ] R12 : acompte 30 % arrondi au millier supérieur, plafonné au net, net entier si arrivée < 7 jours
+- [ ] `tests/B-remises.php` écrit (exemples A à H avec les sous-totaux donnés)
+- [ ] `Devis` complet : contrôle R7 + R2, lignes du devis, détail nuit par nuit
+- [ ] Exemples A à H vérifiés dans la page (une fois `Tarif` de A poussé)
+- [ ] Commits poussés et notés dans le journal
+
+**Niveau 3**
+- [ ] R15 : `reserver` dans `BEGIN IMMEDIATE`
+- [ ] `COMMIT` ou `ROLLBACK` dans **tous** les cas (`try/finally`)
+- [ ] Enregistre net, taxe, acompte (= versé), `cree_le`
+- [ ] Double réservation du même séjour : la seconde est refusée
+- [ ] Réservation recréée après annulation : acceptée
+- [ ] `concurrence.php` (a) : sans verrou, double réservation possible
+- [ ] `concurrence.php` (b) : avec la méthode protégée, seconde demande refusée
+- [ ] Commits poussés et notés dans le journal
+
+**Bonus et fin**
+- [ ] Bonus A : `prochaineArrivee` (horizon d'un an) + affichage dans la page
+- [ ] `NOTES.md` : cas limites n° 4 à 6
+- [ ] `NOTES.md` : questions 1, 2, 3, 4, 7
+- [ ] `NOTES.md` : mon bogue le plus instructif
+- [ ] Captures : un devis, une réservation
+- [ ] Journal de bord complet (hash, relectures, étiquettes)
+- [ ] Journal IA complet (déclaration, bilan)
+
+### Étiquettes et livraison (les deux)
+
+- [ ] Niveau 1 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-1` poussée
+- [ ] Niveau 2 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-2` poussée
+- [ ] Niveau 3 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-3` poussée
+- [ ] Relecture croisée de chaque niveau notée dans les journaux
+- [ ] Aucun mot de passe, clé ou donnée réelle dans le dépôt
+- [ ] Dépôt ouvert en navigation privée : tout est visible
+- [ ] Tout est poussé avant la clôture
+
 ---
 
 
@@ -491,12 +608,12 @@ Pour un bungalow, un nombre de nuits et une date de début de recherche, trouvez
 
 Vous livrez l'**adresse du dépôt public** du binôme. L'enseignant relève l'état du dépôt à la clôture annoncée en séance : seuls les commits **poussés** à ce moment sont pris en compte. Le dépôt contient :
 
-1. le code complet (routes dans `public/index.php`, classes dans `../src`) ;
-2. `concurrence.php` ;
-3. un journal de bord par personne, `journal/journal-ETU<numéro>.md`, complété (hash de commit, relectures croisées, étiquettes) ;
-4. un journal IA par personne, `journal/journal-ia-ETU<numéro>.md`, complété (déclaration, bilan personnel) ;
-5. `../NOTES.md` complété : répartition, architecture, **au moins 5 cas limites** (exigence, cas, décision, comment vérifié), table de décision de l'annulation, réponses aux questions 1 à 7, un bogue instructif ;
-6. des captures d'écran de la page : un devis, un refus, une réservation, une annulation.
+- [ ] le code complet (routes dans `public/index.php`, classes dans `../src`) ;
+- [ ] `concurrence.php` ;
+- [ ] un journal de bord par personne, `journal/journal-ETU<numéro>.md`, complété (hash de commit, relectures croisées, étiquettes) ;
+- [ ] un journal IA par personne, `journal/journal-ia-ETU<numéro>.md`, complété (déclaration, bilan personnel) ;
+- [ ] `../NOTES.md` complété : répartition, architecture, **au moins 5 cas limites** (exigence, cas, décision, comment vérifié), table de décision de l'annulation, réponses aux questions 1 à 7, un bogue instructif ;
+- [ ] des captures d'écran de la page : un devis, un refus, une réservation, une annulation.
 
 ---
 
