@@ -22,6 +22,7 @@
 |12 |18/12/2026 15h00 | 2 | estHauteSaison : vrai si le coefficient vaut 150 | `51c377fd`| 15 juillet vrai, 14 juillet faux, 6 janvier faux | Reutilise coefficientSaison |
 |13 |18/12/2026 15h15 | 2 | R6 : prix d'une nuit avec saison et week-end | `482e1c4a`| Vanille jeudi 4 fevrier 180 000, vendredi 5 fevrier 216 000, vendredi 16 juillet 324 000 | Exemple A : sous-total 612 000 dans la page |
 |14 |18/12/2026 15h45 | 2 | R7 : sejour minimal de 5, 3 ou 1 nuit | `e7702ccd`| 24 -> 27 decembre refuse, 14 -> 16 juillet refuse, 20 -> 23 decembre accepte | Une nuit de Noel donne 5 nuits tout de suite |
+|15 |18/12/2026 16h00 | 2 | Tests de Tarif dans tests/A-tarif.php | `d4d1daf6` | php tests/A-tarif.php : 26/26 tests reussis | Le test du 20 -> 23 decembre attendait 1 par erreur, corrige a 3 |
 
 ## Relectures croisées
 

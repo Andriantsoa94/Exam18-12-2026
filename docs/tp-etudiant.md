@@ -199,7 +199,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] Prix vérifiés : 180 000 / 216 000 / 324 000
 - [x] R7 : `sejourMinimal` (5 / 3 / 1)
 - [x] Séjour minimal vérifié : 24 → 27 déc. refus, 14 → 16 juil. refus, 20 → 23 déc. accepté
-- [ ] `tests/A-tarif.php` écrit
+- [x] `tests/A-tarif.php` écrit
 - [ ] Commits poussés et notés dans le journal
 
 **Niveau 3**
