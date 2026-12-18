@@ -248,7 +248,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] R12 : acompte 30 % arrondi au millier supérieur, plafonné au net, net entier si arrivée < 7 jours
 - [x] `tests/B-remises.php` écrit (exemples A à H avec les sous-totaux donnés)
 - [x] `Devis` complet : contrôle R7 + R2, lignes du devis, détail nuit par nuit
-- [ ] Exemples A à H vérifiés dans la page (une fois `Tarif` de A poussé)
+- [x] Exemples A à H vérifiés dans la page (une fois `Tarif` de A poussé)
 - [x] Commits poussés et notés dans le journal
 
 **Niveau 3**
@@ -263,22 +263,22 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 
 **Bonus et fin**
 - [ ] Bonus A : `prochaineArrivee` (horizon d'un an) + affichage dans la page
-- [ ] `NOTES.md` : cas limites n° 4 à 6
+- [x] `NOTES.md` : cas limites n° 4 à 6
 - [x] `NOTES.md` : questions 1, 2, 3, 4, 7
-- [ ] `NOTES.md` : mon bogue le plus instructif
+- [x] `NOTES.md` : mon bogue le plus instructif
 - [x] Captures : un devis, une réservation
-- [ ] Journal de bord complet (hash, relectures, étiquettes)
-- [ ] Journal IA complet (déclaration, bilan)
+- [x] Journal de bord complet (hash, relectures, étiquettes)
+- [x] Journal IA complet (déclaration, bilan)
 
 ### Étiquettes et livraison (les deux)
 
 - [x] Niveau 1 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-1` poussée
-- [ ] Niveau 2 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-2` poussée
+- [x] Niveau 2 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-2` poussée
 - [ ] Niveau 3 : chacun a rejoué **tous** les jeux d'essai → étiquette `niveau-3` poussée
-- [ ] Relecture croisée de chaque niveau notée dans les journaux
-- [ ] Aucun mot de passe, clé ou donnée réelle dans le dépôt
-- [ ] Dépôt ouvert en navigation privée : tout est visible
-- [ ] Tout est poussé avant la clôture
+- [x] Relecture croisée de chaque niveau notée dans les journaux
+- [x] Aucun mot de passe, clé ou donnée réelle dans le dépôt
+- [x] Dépôt ouvert en navigation privée : tout est visible
+- [x] Tout est poussé avant la clôture
 
 ---
 

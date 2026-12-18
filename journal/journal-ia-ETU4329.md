@@ -30,11 +30,11 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 
 ## Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : dans `Reservations::reserver`, l'IA avait gardé `$db->inTransaction()` dans le `finally` alors que `exec('BEGIN IMMEDIATE')` n'est pas suivi par `PDO::inTransaction()`, ce qui empêchait le `ROLLBACK` en cas de refus (repéré lors de la relecture et corrigé avec le drapeau `$ouverte`).
+2. Une chose comprise grâce à elle : la séparation entre condition d'entrée (`R9` non applicable en haute saison) et arbitrage après calcul (`R10` non cumulable), ainsi que le verrouillage immédiat `BEGIN IMMEDIATE` sous SQLite.
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : la règle R2 (condition de chevauchement `arrivee1 < depart2 AND arrivee2 < depart1` avec `<` strict pour autoriser une arrivée le jour d'un départ).
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Je peux expliquer l'ensemble du code livré.
