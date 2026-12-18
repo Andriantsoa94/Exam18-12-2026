@@ -207,7 +207,7 @@ Quand les deux ont poussé un niveau : **chacun** rejoue **tous** les jeux d'ess
 - [x] R13 : `pourcentagePenalite` (0 / 30 / 70 / 100)
 - [x] R14 : seuils doublés si la **nuit d'arrivée** est en haute saison
 - [x] Pénalité, remboursement, reste dû (arrondis entiers)
-- [ ] `annuler` : `UPDATE` (statut `ANNULEE`, pénalité, remboursement, `annulee_le`), pas de `DELETE`
+- [x] `annuler` : `UPDATE` (statut `ANNULEE`, pénalité, remboursement, `annulee_le`), pas de `DELETE`
 - [ ] Refus : réservation inconnue
 - [ ] Refus : déjà annulée
 - [ ] Refus : date d'annulation ≥ départ

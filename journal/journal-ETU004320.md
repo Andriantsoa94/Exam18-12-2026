@@ -27,6 +27,7 @@
 |17 |18/12/2026 16h45 | 3 | R13 : pourcentage de penalite (0, 30, 70 ou 100) | `ae02600e`| Rakoto : 14 jours 0 %, 7 jours 30 %, 5 jours 70 %, 1 jour 100 % | Les seuils de haute saison (R14) restent a faire |
 |18 |18/12/2026 17h00 | 3 | R14 : seuils doubles si la nuit d'arrivee est en haute saison | `23a28ab8` | Vanille 10 aout : 28 jours 0 %, 13 jours 70 %, 3 jours 100 % | Seule la nuit d'arrivee compte, pas le reste du sejour |
 |19 |18/12/2026 17h15 | 3 | Penalite, remboursement et reste du en entiers | `cb42e5cc` | Rakoto 30 % : penalite 136 800, rembourse 200 ; 70 % : reste du 182 200 | Tous les montants de l'enonce sont retrouves |
+|20 |18/12/2026 17h30 | 3 | annuler : UPDATE du statut, de la penalite, du remboursement et de la date | `8d499ce9` | Rakoto annule le 3 janvier : ANNULEE, penalite 136 800, rembourse 200, ligne gardee | Teste sur une base en memoire avec seed.sql |
 
 ## Relectures croisées
 
