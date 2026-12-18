@@ -7,6 +7,27 @@ final class Validation
 {
     public static function verifier(?array $bungalow, array $demande, string $jour): array
     {
+        $erreursDates = self::verifierDates(
+            (string) ($demande['arrivee'] ?? ''),
+            (string) ($demande['depart'] ?? '')
+        );
+        if ($erreursDates !== []) {
+            return $erreursDates;
+        }
+
         return [];
+    }
+
+    private static function verifierDates(string $arrivee, string $depart): array
+    {
+        $erreurs = [];
+        foreach (["d'arrivée" => $arrivee, 'de départ' => $depart] as $libelle => $date) {
+            if ($date === '') {
+                $erreurs[] = "Date {$libelle} manquante.";
+            } elseif (Dates::lire($date) === null) {
+                $erreurs[] = "Date {$libelle} invalide";
+            }
+        }
+        return $erreurs;
     }
 }
